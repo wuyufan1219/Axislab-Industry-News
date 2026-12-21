@@ -2,10 +2,11 @@
 /**
  * 管道行业观察 · 采集脚本（零依赖，Node 24+）。
  *
- * 职责：抓取 config/sources.json 中配置的公开信源列表页，解析标题/日期/链接/摘要，
- *       按关键词去噪、分类、打分，输出 data/news.json 供静态站点与 Axislab 工作台读取。
- * 非职责：不登录、不调用付费服务、不抓取登录后内容；只在信源列表页和（必要时）文章页
- *         meta description 中读取公开信息，不做全文转载。
+ * 职责：抓取 config/sources.json 中配置的公开信源（国家管网列表页、通用 HTML 列表、RSS），
+ *       解析标题/日期/链接/摘要，按关键词去噪、分类、打分，输出 data/news.json 供静态站点与
+ *       Axislab 工作台读取。
+ * 非职责：不登录、不调用付费服务、不抓取登录后内容；只在信源列表页、RSS 与（必要时）文章页
+ *        meta description 中读取公开信息，不做全文转载。
  *
  * 用法：
  *   node scripts/collect.mjs                     # 写入 data/news.json
@@ -28,7 +29,7 @@ async function loadConfig() {
   return JSON.parse(raw)
 }
 
-/** 解码常见 HTML 实体，列表页摘要与 meta description 都可能带实体。 */
+/** 解码常见 HTML 实体，列表页摘要、RSS CDATA 与 meta description 都可能带实体。 */
 function decodeEntities(text) {
   return String(text ?? '')
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
@@ -41,11 +42,39 @@ function decodeEntities(text) {
     .replace(/&amp;/g, '&')
 }
 
-/** 去掉 HTML 标签并压缩空白，摘要只保留纯文本。 */
+/** 去掉 CDATA 包裹、HTML 标签并压缩空白，摘要只保留纯文本。 */
 function stripTags(html) {
-  return decodeEntities(String(html ?? '').replace(/<[^>]+>/g, ' '))
-    .replace(/\s+/g, ' ')
-    .trim()
+  const text = String(html ?? '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+  return decodeEntities(text).replace(/\s+/g, ' ').trim()
+}
+
+/** 把带 query 的链接归一化：去掉 utm_* 等跟踪参数，避免同一文章被当成两条。 */
+function normalizeUrl(href, base) {
+  try {
+    const url = new URL(href, base)
+    for (const key of [...url.searchParams.keys()]) {
+      if (key.startsWith('utm_') || key === 'spm' || key === 'from') url.searchParams.delete(key)
+    }
+    url.hash = ''
+    return url.href
+  } catch {
+    return null
+  }
+}
+
+/** 将各种日期写法归一为 yyyy-MM-dd；无法识别时返回 null。 */
+function normalizeDate(value) {
+  const text = String(value ?? '').trim()
+  const direct = text.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/)
+  if (direct) {
+    return `${direct[1]}-${String(direct[2]).padStart(2, '0')}-${String(direct[3]).padStart(2, '0')}`
+  }
+  const time = Date.parse(text)
+  if (Number.isNaN(time)) return null
+  // 统一按北京时间取日期，避免 UTC 与东八区跨日造成日期错位。
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date(time))
 }
 
 /** 发起一次 GET；超时或非 2xx 直接抛出，由调用方决定跳过该信源。 */
@@ -53,7 +82,7 @@ async function fetchHtml(url, cfg) {
   const response = await fetch(url, {
     headers: {
       'user-agent': cfg.collect.userAgent,
-      accept: 'text/html,application/xhtml+xml',
+      accept: 'text/html,application/xhtml+xml,application/xml',
       'accept-language': 'zh-CN,zh;q=0.9',
     },
     redirect: 'follow',
@@ -80,11 +109,60 @@ function parsePipechina(html, source) {
     items.push({
       title: decodeEntities(titleMatch[1]).trim(),
       url: new URL(href, 'https://www.pipechina.com.cn').href,
-      publishedAt: date.trim().replace(/\./g, '-'),
+      publishedAt: normalizeDate(date),
       summary: stripTags(desc),
       source: source.name,
       sourceId: source.id,
     })
+  }
+  return items
+}
+
+/**
+ * 解析通用 HTML 列表：按信源配置的 itemPattern（含 title/href/date 命名分组）逐条匹配。
+ * 只用于结构稳定的公开列表页；分页由 pages 控制，后续页地址约定为在 .html 前插入 /p/N。
+ */
+function parseHtmlList(html, source) {
+  const items = []
+  if (!source.itemPattern) {
+    console.warn(`[warn] ${source.name} 缺少 itemPattern，已跳过`)
+    return items
+  }
+  const pattern = new RegExp(source.itemPattern, 'g')
+  for (const match of String(html ?? '').matchAll(pattern)) {
+    const groups = match.groups ?? {}
+    const href = groups.href?.trim()
+    const title = decodeEntities(groups.title ?? '').trim()
+    const date = normalizeDate(groups.date ?? groups.datetime ?? '')
+    const url = href ? normalizeUrl(href, source.url) : null
+    if (!url || !title || !date) continue
+    items.push({
+      title,
+      url,
+      publishedAt: date,
+      summary: stripTags(groups.summary ?? ''),
+      source: source.name,
+      sourceId: source.id,
+    })
+  }
+  return items
+}
+
+/** 解析 RSS 2.0/Atom 常见字段：item 内取 title/link/pubDate/description。 */
+function parseRss(xml, source) {
+  const items = []
+  const blocks = String(xml ?? '').match(/<item\b[\s\S]*?<\/item>/g) ?? []
+  for (const block of blocks) {
+    const title = stripTags(block.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '')
+    const link = decodeEntities(block.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? '').trim()
+    const pubDate = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1] ?? ''
+    let summary = stripTags(block.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '')
+    // InfoQ 的 description 只有“点击查看原文”链接，不应作为摘要展示。
+    if (/^点击查看原文[>»]?$/.test(summary)) summary = ''
+    const date = normalizeDate(pubDate)
+    const url = link ? normalizeUrl(link, source.url) : null
+    if (!url || !title || !date) continue
+    items.push({ title, url, publishedAt: date, summary, source: source.name, sourceId: source.id })
   }
   return items
 }
@@ -95,15 +173,25 @@ function pageUrl(baseUrl, page) {
   return baseUrl.replace(/\.html$/, `/p/${page}.html`)
 }
 
+/** 按信源 kind 选择解析器；未知 kind 记录警告并跳过。 */
+function parseByKind(html, source) {
+  if (source.kind === 'pipechina_archive' || source.kind === 'pipechina_list') return parsePipechina(html, source)
+  if (source.kind === 'html_list') return parseHtmlList(html, source)
+  if (source.kind === 'rss') return parseRss(html, source)
+  console.warn(`[warn] 未知信源类型 ${source.kind}（${source.name}），已跳过`)
+  return []
+}
+
 /** 抓取一个信源配置下的全部条目；某一页失败只记录警告，不影响其他信源。 */
 async function collectSource(source, cfg) {
-  const pages = source.kind === 'pipechina_archive' ? 1 : Math.max(1, source.pages ?? 1)
+  // RSS 与 html_list 默认只抓第一页；国家管网列表可通过 pages 翻页。
+  const pages = source.kind === 'pipechina_list' ? Math.max(1, source.pages ?? 1) : 1
   const collected = []
   for (let page = 1; page <= pages; page += 1) {
     const url = pageUrl(source.url, page)
     try {
       const html = await fetchHtml(url, cfg)
-      const parsed = parsePipechina(html, source)
+      const parsed = parseByKind(html, source)
       if (!parsed.length) console.warn(`[warn] ${source.name} 第 ${page} 页未解析到条目：${url}`)
       collected.push(...parsed)
     } catch (error) {
@@ -113,37 +201,39 @@ async function collectSource(source, cfg) {
   return collected
 }
 
-/** 分类：按关键词命中数选最高者，平手时按配置顺序取先者，全空落默认分类。 */
+/** 分类：按关键词命中数选最高者（strongKeywords 命中计 2 分），平手取配置顺序先者，全空落默认分类。 */
 function classify(item, cfg) {
   const text = `${item.title} ${item.summary}`
   let best = { ...cfg.defaultCategory, hits: 0 }
   for (const category of cfg.categories) {
-    const hits = category.keywords.filter((keyword) => text.includes(keyword)).length
+    const strong = new Set(category.strongKeywords ?? [])
+    let hits = 0
+    for (const keyword of category.keywords) {
+      if (text.includes(keyword)) hits += strong.has(keyword) ? 2 : 1
+    }
     if (hits > best.hits) best = { ...category, hits }
   }
   return best
 }
 
-/** 过滤噪声与过期条目；excludePatterns 命中标题或摘要即丢弃，要求相关性的信源还须命中管道关键词。 */
+/** 过滤噪声与过期条目；excludePatterns 命中标题或摘要即丢弃，并要求命中全局相关性关键词。 */
 function keepItem(item, cfg, now) {
   const text = `${item.title} ${item.summary}`
   if (cfg.excludePatterns.some((pattern) => text.includes(pattern))) return false
-  const source = cfg.sources.find((entry) => entry.id === item.sourceId)
-  if (source?.requireKeywords !== false && !cfg.relevanceKeywords.some((keyword) => text.includes(keyword))) return false
+  if (!cfg.relevanceKeywords.some((keyword) => text.includes(keyword))) return false
   const time = Date.parse(`${item.publishedAt}T00:00:00+08:00`)
   if (Number.isNaN(time)) return false
   const ageDays = (now - time) / 86_400_000
   return ageDays <= cfg.collect.maxAgeDays && ageDays >= -1
 }
 
-/** 重要度打分：类别基础分 + 一手信源 + 高价值关键词 + 时效；结果限制在 0–100。 */
-function scoreItem(item, category, cfg, now) {
+/** 重要度打分：基础分 + 类别分 + 一手信源加分 + 高价值关键词 + 时效；限制在 0–100。 */
+function scoreItem(item, category, cfg, source, now) {
   const boost = cfg.scoreBoosts
-  const title = item.title
-  let score = 50 + category.baseScore + boost.officialFirstParty
+  let score = 50 + category.baseScore + (source?.official ? boost.officialFirstParty : 0)
   let keywordHits = 0
   for (const keyword of boost.highValueKeywords) {
-    if (title.includes(keyword)) keywordHits += 1
+    if (item.title.includes(keyword)) keywordHits += 1
   }
   score += Math.min(boost.maxKeywordBoost, keywordHits * boost.perKeyword)
   const ageDays = (now - Date.parse(`${item.publishedAt}T00:00:00+08:00`)) / 86_400_000
@@ -169,7 +259,7 @@ async function enrichSummary(items, cfg) {
   }
 }
 
-/** 主流程：采集 → 去重 → 过滤 → 打分 → 补摘要 → 排序 → 写文件。 */
+/** 主流程：采集 → 去重 → 过滤 → 分类打分 → 补摘要 → 排序 → 写文件。 */
 async function main() {
   const cfg = await loadConfig()
   const now = Date.now()
@@ -181,19 +271,21 @@ async function main() {
     raw.push(...items)
   }
 
-  // 同一 URL 在多栏目重复出现时只保留一份，优先保留带摘要的那份。
+  // 同一 URL 在多信源重复出现时只保留一份，优先保留带摘要的那份。
   const byUrl = new Map()
   for (const item of raw) {
     const existing = byUrl.get(item.url)
     if (!existing || (!existing.summary && item.summary)) byUrl.set(item.url, item)
   }
 
+  const sourceById = new Map(cfg.sources.map((source) => [source.id, source]))
   const items = []
   for (const item of byUrl.values()) {
     if (!keepItem(item, cfg, now)) continue
     const category = classify(item, cfg)
+    const source = sourceById.get(item.sourceId)
     items.push({
-      id: item.url.match(/(\d+)\.html$/)?.[1] ?? item.url,
+      id: item.url.match(/([a-zA-Z0-9_-]+?)(?:\.html?)?$/)?.[1] ?? item.url,
       title: item.title,
       summary: item.summary,
       source: item.source,
@@ -201,12 +293,23 @@ async function main() {
       categoryKey: category.key,
       publishedAt: item.publishedAt,
       url: item.url,
-      score: scoreItem(item, category, cfg, now),
+      score: scoreItem(item, category, cfg, source, now),
     })
   }
 
-  items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.score - a.score || a.id.localeCompare(b.id))
-  const limited = items.slice(0, cfg.collect.maxItems)
+  // 同一标题多家转载时只留一条（优先分数高、带摘要的一条），避免重复占位。
+  const byTitle = new Map()
+  for (const item of items) {
+    const key = item.title.replace(/\s+/g, '').toLowerCase()
+    const existing = byTitle.get(key)
+    if (!existing || item.score > existing.score || (item.score === existing.score && !existing.summary && item.summary)) {
+      byTitle.set(key, item)
+    }
+  }
+
+  const unique = [...byTitle.values()]
+  unique.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.score - a.score || a.url.localeCompare(b.url))
+  const limited = unique.slice(0, cfg.collect.maxItems)
   if (!noEnrich) await enrichSummary(limited, cfg)
 
   const byCategory = {}

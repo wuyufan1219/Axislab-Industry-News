@@ -3,52 +3,92 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>管道行业观察 · 石油天然气管道行业情报</title>
-    <meta name="description" content="采集国家管网集团等官方信源，筛选石油天然气管道行业的关键信息。" />
+    <title>管道行业观察：油气管道、CAD、GIS 与 AI 行业情报</title>
+    <meta name="description" content="采集国家管网集团、国际燃气网、超图软件、中望软件、泰伯网、量子位与 InfoQ 等公开信源，筛选油气管道、CAD、GIS 与 AI 的行业动态和技术进展。" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13191c" />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="./index.html">
-          <span class="brand-mark" aria-hidden="true">管</span>
-          <span class="brand-text">
-            <strong>管道行业观察</strong>
-            <small>石油天然气管道行业情报</small>
-          </span>
+    <a class="skip-link" href="#feed">跳到正文</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href="./index.html">
+          管道行业观察
+          <small>行业情报</small>
         </a>
-        <nav class="top-nav" aria-label="站点导航">
-          <a href="#list">关键信息</a>
-          <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub 仓库</a>
+        <nav class="topnav" aria-label="页面分区">
+          <a href="#feed" class="active">关键信息</a>
+          <a href="#hot">当前热点</a>
+          <a href="#about">信源说明</a>
         </nav>
+        <label class="sr-only" for="search">搜索行业信息</label>
+        <input id="search" class="top-search" type="search" placeholder="搜索标题、摘要或来源" autocomplete="off" />
+        <a id="topbar-repo" class="topbar-repo" href="./index.html" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="hero">
-        <div class="hero-copy">
-          <h1>行业关键信息</h1>
-          <p id="intro">从公开信源采集、筛选与归类的石油天然气管道行业动态。</p>
+    <div class="wrap shell">
+      <aside class="rail" aria-label="分类导航">
+        <div id="topics">
+          <div class="rail-title">分类</div>
+          <ul class="rail-list" id="rail-topics"></ul>
         </div>
-        <dl class="stats" id="stats" aria-label="数据概览"></dl>
-      </section>
+        <p class="rail-note" id="rail-note">
+          采集公开信源，只展示标题、摘要与原文链接。
+        </p>
+      </aside>
 
-      <section class="toolbar" aria-label="筛选">
-        <div class="chips" id="chips" role="tablist" aria-label="按分类筛选"></div>
-        <label class="search">
-          <span class="sr-only">搜索</span>
-          <input id="search" type="search" placeholder="搜索标题、摘要或来源" autocomplete="off" />
-        </label>
-      </section>
+      <main class="content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <h1 id="hero-title">油气管道、CAD、GIS 与 AI 的行业情报</h1>
+            <p class="hero-lede">
+              每天从官网、行业媒体与技术社区采集，筛出管道、空间信息、工业软件和人工智能领域值得看的关键信息。
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#feed">看最新信息</a>
+              <a class="btn-quiet" href="#hot">先看当前热点</a>
+            </div>
+          </div>
+          <dl class="hero-stats" id="stats" aria-label="数据概览"></dl>
+        </section>
 
-      <section id="list" class="news-list" aria-live="polite"></section>
-      <p id="empty" class="empty" hidden>没有匹配的信息。</p>
-    </main>
+        <section class="hot" id="hot" aria-labelledby="hot-title">
+          <div class="section-head">
+            <h2 id="hot-title">当前热点</h2>
+            <span class="section-count" id="hot-count"></span>
+          </div>
+          <ol class="hot-list" id="hot-list"></ol>
+        </section>
 
-    <footer class="site-footer">
+        <section class="feed" id="feed" aria-labelledby="feed-title">
+          <div class="feed-head">
+            <div class="section-head">
+              <h2 id="feed-title">最新信息</h2>
+              <span class="section-count" id="feed-count"></span>
+            </div>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
+          <div id="days"></div>
+          <p class="empty" id="empty" hidden>没有匹配的信息。</p>
+          <noscript>
+            <p class="empty">请在浏览器中启用脚本以查看采集到的行业信息。</p>
+          </noscript>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer" id="about">
       <div class="wrap footer-inner">
-        <p id="footer-note"></p>
-        <p><a id="footer-repo" href="#" target="_blank" rel="noopener">查看源码与采集配置</a></p>
+        <p id="footer-note">
+          本页采集国家管网集团、国际燃气网、超图软件、中望软件、泰伯网、量子位与 InfoQ 的公开信息，只展示标题、摘要与原文链接，内容版权归原作者所有。
+        </p>
+        <div class="footer-links">
+          <a id="footer-repo" href="./index.html" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a id="footer-site" href="./index.html">新闻网站</a>
+        </div>
       </div>
     </footer>
 
