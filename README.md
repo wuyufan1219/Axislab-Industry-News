@@ -16,11 +16,13 @@
 3. **分类与打分**：按关键词命中数（`strongKeywords` 计 2 分）归入以下分类，同时记录命中的领域 `domains`（供前端领域标签和组合标签使用），结合类别基础分、官方信源加分、高价值词和时效计算 0–100 的「重要度」：
    - 油气与管道、工程与项目、安全与应急、政策与标准、CAD 与设计、GIS 与空间信息、AI 与数字化、科技与装备、合作与交流、行业动态
 4. **展示**：静态站点（无构建、无外部依赖），单页 hash 路由，界面与信息架构参考 <https://aihot.news/>：
-   - 左侧边栏：品牌标签「管道观察」与八个入口：精选、全部动态、热点榜、行业日报、主题、收藏、模型榜、重置监控
-   - 全部动态 / 精选：领域标签（全部、油气、CAD、GIS、AI、科技、政策、安全）、搜索框、按日分组的时间线（左侧时刻与圆点、右侧卡片、精选与 AI + CAD / AI + GIS 组合标签、收藏书签）
-   - 热点榜：按重要度排序的前 30 条；行业日报：按日期汇编当天重要信息；主题：按分类聚合
-   - 收藏：浏览器本地 localStorage 保存，不需要登录
-   - 模型榜、重置监控：直接采集 aihot.news 的公开数据（`https://aihot.news/leaderboard.md`、`https://aihot.news/codex-reset.md` 与 `/codex-reset` 页面统计），由 `scripts/collect-aihot.mjs` 生成 `data/models.json`、`data/reset.json`
+   - 左侧边栏：品牌标签「管道观察」与六个入口：精选、全部动态、热点榜、行业日报、模型榜、重置监控（主题与收藏两个页签已移除）
+   - 精选：顶部「当前热点」前 5 面板（完整榜单入口）+ 按日分组的信息流；全部动态：领域标签（全部、油气、CAD、GIS、AI、科技、政策、安全）、搜索框、按日分组的时间线（左侧时刻与圆点、右侧卡片、精选与 AI + CAD / AI + GIS 组合标签）
+   - 热点榜：按重要度取前 20 条，前三名为焦点卡（大卡 + 两张侧卡），其余为继续看列表
+   - 行业日报：左侧日报/周报/月报切换与往期列表，右侧报告版面（报头、件大事/来源/精选/阅读时长统计、头条与看点）
+   - 模型榜：综合 / 编程 / 科研 / 专业办公 / 知识问答五个榜单切换，模型搜索、开源模型/国产模型筛选，表格含名次、模型与厂商、上线日期、评测覆盖、缓存命中价、输入价、输出价、AIHOT 评分
+   - 重置监控：重置状态与上一次重置、最近原帖、四项统计、重置日历（按 AIHOT 历史记录日期标点并链接到历史页）、最近记录
+   - 模型榜、重置监控直接采集 aihot.news 的公开页面（`/leaderboard` 与分类页 HTML、对应 `.md` 说明、`/codex-reset.md` 与 `/codex-reset` 页面统计及历史日历链接），由 `scripts/collect-aihot.mjs` 生成 `data/models.json`、`data/reset.json`
 5. **供 Axislab 读取**：`data/news.json` 字段与 Axislab 后端 `GET /api/v1/industry-news` 返回结构一致（新增字段后端忽略）；Axislab 侧优先读取本地快照 `local-data/industry-news/news.json`，其次 jar 内置快照。
 
 ## 当前信源
@@ -46,7 +48,7 @@
 |---|---|
 | `index.html`、`assets/` | 静态站点（`assets/style.css` 含设计变量与 Hallmark 设计记录注释，`assets/app.js` 负责路由、视图与收藏） |
 | `data/news.json` | 最近一次行业新闻采集结果（含 `domains`、`time` 字段） |
-| `data/models.json`、`data/reset.json` | 从 aihot.news 采集的模型榜与重置监控数据 |
+| `data/models.json`、`data/reset.json` | 从 aihot.news 采集的五个模型榜（含评测覆盖与价格列）、重置监控（含日历日期）数据 |
 | `config/sources.json` | 信源、相关性关键词、组合关键词、噪声词、分类与打分规则 |
 | `scripts/collect.mjs` | 行业新闻采集脚本（Node.js 24+，零依赖） |
 | `scripts/collect-aihot.mjs` | AIHOT 模型榜与重置监控采集脚本（Node.js 24+，零依赖） |

@@ -1,10 +1,12 @@
 /**
  * 管道行业观察 · 前端单页应用。
- * 职责：读取 data/news.json、data/models.json、data/reset.json，渲染侧栏导航下的八个视图：
- *      精选 / 全部动态 / 热点榜 / 行业日报 / 主题 / 收藏 / 模型榜 / 重置监控；
- *      支持领域筛选（油气、CAD、GIS、AI 等）、关键词搜索与本地收藏（localStorage）。
+ * 职责：读取 data/news.json、data/models.json、data/reset.json，渲染侧栏六个视图：
+ *      精选 / 全部动态 / 热点榜 / 行业日报 / 模型榜 / 重置监控；
+ *      支持领域筛选（油气、CAD、GIS、AI 等）与关键词搜索。
  * 非职责：不在前端抓取第三方站点；数据由 scripts/collect.mjs 与 scripts/collect-aihot.mjs 生成。
- * 路由：hash 路由（#/all、#/all/oilgas、#/selected、#/hot、#/daily、#/topics、#/favorites、#/models、#/reset）。
+ * 路由：hash 路由（#/all、#/all/oilgas、#/selected、#/hot、#/daily、#/models、#/reset）。
+ * 视图：精选在信息流上方展示当前热点；热点榜按重要度排出前三焦点卡与后续列表；
+ *      行业日报按日/周/月汇编；模型榜按五个榜单切换并支持搜索与开源/国产筛选；重置监控展示状态、统计与日历。
  */
 const state = {
   data: null,
@@ -14,20 +16,39 @@ const state = {
   tab: 'all',
   keyword: '',
   modelKeyword: '',
-  favs: new Set(),
+  modelBoard: 'general',
+  modelOpenSource: false,
+  modelDomestic: false,
+  dailyPeriod: 'day',
+  dailyKey: '',
 }
 
-const FAV_KEY = 'pipeline-news-favorites'
 /** 精选门槛：与采集脚本的 0–100 重要度对齐，达到该分数的条目进入「精选」。 */
 const SELECTED_FLOOR = 75
+/** 热点榜最多展示条数。 */
+const HOT_LIMIT = 20
+/** 行业日报各周期汇总最多展示的看点条数（不含头条）。 */
+const DAILY_POINTS = 8
+/** 模型榜国产厂商判断用名单（按厂商名匹配）。 */
+const DOMESTIC_VENDORS = new Set([
+  'DeepSeek',
+  'Alibaba',
+  'Moonshot AI',
+  'MiniMax',
+  'Zhipu',
+  'ByteDance',
+  'Tencent',
+  'Baidu',
+  '01.AI',
+  'iFlytek',
+  'Xiaomi',
+])
 
 const NAV = [
   { id: 'selected', label: '精选', icon: 'star' },
   { id: 'all', label: '全部动态', icon: 'list' },
   { id: 'hot', label: '热点榜', icon: 'flame' },
   { id: 'daily', label: '行业日报', icon: 'calendar' },
-  { id: 'topics', label: '主题', icon: 'grid' },
-  { id: 'favorites', label: '收藏', icon: 'bookmark' },
   { id: 'models', label: '模型榜', icon: 'chart' },
   { id: 'reset', label: '重置监控', icon: 'refresh' },
 ]
@@ -44,14 +65,12 @@ const TABS = [
   { key: 'safety', label: '安全' },
 ]
 
-/** 侧栏图标：统一 16px 线性 SVG，aria-hidden 由外层按钮语义承担。 */
+/** 侧栏图标：统一 16px 线性 SVG。 */
 const ICONS = {
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9 6.7 19.7l1.1-5.9L3.5 9.7l5.9-.8z"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
   flame: '<path d="M12 3c1.5 3.5 4.5 5.2 4.5 9a4.5 4.5 0 01-9 0c0-1.8.8-3.2 1.8-4.4.4 1.2 1 1.9 1.9 2.4C11 8 11 5.5 12 3z"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
-  bookmark: '<path d="M6.5 4h11v16l-5.5-3.8L6.5 20z"/>',
   chart: '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
   refresh: '<path d="M20 12a8 8 0 10-2.4 5.7"/><path d="M20 5v4h-4"/>',
 }
@@ -76,28 +95,38 @@ function safeUrl(value) {
   }
 }
 
-/** 把 yyyy-MM-dd 显示为「12月21日 星期一」；星期按 UTC 日期分量计算，避免浏览器时区造成跨日错位。 */
+/** 星期中文名。 */
+function weekdayName(publishedAt) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(publishedAt ?? '')
+  if (!match) return ''
+  const index = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))).getUTCDay()
+  return `星期${'日一二三四五六'[index]}`
+}
+
+/** 把 yyyy-MM-dd 显示为「12月21日 星期一」。 */
 function dayLabel(publishedAt) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(publishedAt ?? '')
   if (!match) return publishedAt || '日期未知'
-  const weekdayIndex = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))).getUTCDay()
-  return `${Number(match[2])}月${Number(match[3])}日 星期${'日一二三四五六'[weekdayIndex]}`
+  return `${Number(match[2])}月${Number(match[3])}日 ${weekdayName(publishedAt)}`
+}
+
+/** 简短日期「12月21日」。 */
+function shortDay(date) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date ?? '')
+  return match ? `${Number(match[2])}月${Number(match[3])}日` : date || ''
+}
+
+/** 本地生成时间显示。 */
+function timeText(iso) {
+  if (!iso) return ''
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleString('zh-CN', { hour12: false })
 }
 
 /** 侧栏图标 HTML。 */
 function icon(name) {
   return `<svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] ?? ''}</svg>`
-}
-
-/** 收藏按钮 HTML；aria-pressed 供样式与读屏识别当前状态。 */
-function favButton(item) {
-  const pressed = state.favs.has(item.id)
-  return (
-    `<button type="button" class="fav" data-fav="${escapeHtml(item.id)}" aria-pressed="${pressed}" ` +
-    `aria-label="${pressed ? '取消收藏' : '收藏'}：${escapeHtml(item.title)}">` +
-    `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS.bookmark}</svg>` +
-    '</button>'
-  )
 }
 
 /** 由 domains 推导组合标签（AI + CAD、AI + GIS、AI + 油气），没有组合时返回空串。 */
@@ -109,32 +138,13 @@ function comboLabel(item) {
   return ''
 }
 
-/** 判断条目是否命中某个领域标签：主分类或 domains 任一命中即可（让 AI + GIS 同时出现在 GIS 与 AI 下）。 */
+/** 判断条目是否命中某个领域标签：主分类或 domains 任一命中即可。 */
 function matchesTab(item, tabKey) {
   if (tabKey === 'all') return true
   return item.categoryKey === tabKey || (item.domains ?? []).includes(tabKey)
 }
 
-/** 从 localStorage 读取收藏 id 集合；格式异常或不可用时返回空集合。 */
-function loadFavs() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(FAV_KEY) ?? '[]')
-    return new Set(Array.isArray(parsed) ? parsed.map(String) : [])
-  } catch {
-    return new Set()
-  }
-}
-
-/** 写入收藏 id 集合；存储不可用时静默忽略，不影响页面浏览。 */
-function saveFavs() {
-  try {
-    localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs]))
-  } catch {
-    /* 本地存储禁用时收藏只在当前页面会话内生效 */
-  }
-}
-
-/** 解析 hash 路由：#/all、#/all/<tab>、#/selected、#/hot 等。 */
+/** 解析 hash 路由：#/all、#/all/<tab>、#/selected、#/hot、#/daily、#/models、#/reset。 */
 function parseRoute() {
   const raw = location.hash.replace(/^#\/?/, '')
   const [name, sub = ''] = raw.split('/')
@@ -185,7 +195,6 @@ function entryHtml(item) {
     '<div class="entry-top">' +
     `<span class="entry-source">${escapeHtml(item.source)}</span>${picked}` +
     `<span class="entry-score">重要度 ${escapeHtml(item.score)}</span>` +
-    favButton(item) +
     '</div>' +
     `<h3 class="entry-title"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>` +
     summary +
@@ -234,174 +243,300 @@ function renderNav(active) {
   }).join('')
 }
 
-/** 精选 / 全部动态 / 收藏视图共用的头部（标题 + 领域标签 + 搜索框）。 */
-function feedHeaderHtml(title, withTabs) {
-  const tabs = withTabs
-    ? `<div class="tabs" role="tablist" aria-label="按领域筛选">${tabsHtml(state.tab)}</div>`
-    : '<div></div>'
+/** 精选 / 全部动态视图共用的头部（标题 + 领域标签 + 搜索框）。 */
+function feedHeaderHtml(title) {
   return (
     '<div class="page-head">' +
     `<h1 class="page-title">${escapeHtml(title)}</h1>` +
     '<div class="head-tools">' +
-    tabs +
+    `<div class="tabs" role="tablist" aria-label="按领域筛选">${tabsHtml(state.tab)}</div>` +
     '<label class="search-box"><span class="sr-only">搜索标题、摘要或来源</span>' +
     `<input id="feed-search" type="search" placeholder="搜索标题、摘要或来源" value="${escapeHtml(state.keyword)}" autocomplete="off"></label>` +
     '</div></div>'
   )
 }
 
-/** 「全部动态」「精选」「收藏」视图；返回后只重绘列表区域，避免搜索输入框失焦。 */
-function renderFeedView(root, mode) {
-  const all = state.data?.items ?? []
-  let title = '全部行业动态'
-  let withTabs = true
-  if (mode === 'selected') title = '精选'
-  else if (mode === 'favorites') {
-    title = '收藏'
-    withTabs = false
-  } else if (mode === 'all' && state.tab !== 'all') {
-    title = `${TABS.find((tab) => tab.key === state.tab)?.label ?? ''}动态`.trim()
-  }
-
-  /** 每次都从最新状态（收藏集合、标签、搜索词）取条目，避免收藏切换后列表仍用旧数据。 */
-  const computeItems = () => {
-    let base = all
-    if (mode === 'selected') base = all.filter((item) => item.score >= SELECTED_FLOOR)
-    else if (mode === 'favorites') base = all.filter((item) => state.favs.has(item.id))
-    const tabbed = mode === 'favorites' ? base : base.filter((item) => matchesTab(item, state.tab))
-    return sortFeed(byKeyword(tabbed, state.keyword))
-  }
-
-  /** 收藏视图为空时给出操作提示，其余视图统一使用时间线。 */
-  const bodyHtml = () => {
-    if (mode === 'favorites' && !all.some((item) => state.favs.has(item.id))) {
-      return '<p class="empty">还没有收藏。条目右上角的书签按钮可以收藏到这里。</p>'
-    }
-    return timelineHtml(computeItems())
-  }
-
-  root.innerHTML = `${feedHeaderHtml(title, withTabs)}<div id="feed-body">${bodyHtml()}</div>`
-
-  /** 当前视图的闭包状态可供后续筛选/搜索重绘。 */
-  state.refreshFeed = () => {
-    const body = document.getElementById('feed-body')
-    if (body) body.innerHTML = bodyHtml()
-  }
-}
-
-/** 热点榜：按重要度从高到低取前 30 条。 */
-function renderHotView(root) {
+/** 当前热点面板（仅精选页）：按重要度取前 5 条，右上角进入完整榜单。 */
+function hotPanelHtml() {
   const top = [...(state.data?.items ?? [])]
     .sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 30)
+    .slice(0, 5)
+  if (!top.length) return ''
   const rows = top
     .map(
       (item, index) =>
-        '<li class="hot-item">' +
-        `<span class="hot-rank" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>` +
-        '<div class="hot-body">' +
-        `<h2 class="hot-title"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h2>` +
-        `<div class="hot-meta"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.source)}</span><span>${escapeHtml(item.publishedAt)}</span></div>` +
-        '</div>' +
-        '<div class="hot-side">' +
-        `<span class="hot-score" aria-label="重要度 ${escapeHtml(item.score)}"><span class="meter" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, Number(item.score) || 0))}%"></span></span>重要度 ${escapeHtml(item.score)}</span>` +
-        favButton(item) +
-        '</div>' +
+        '<li class="hot-row">' +
+        `<span class="hot-rank" aria-hidden="true">${index + 1}</span>` +
+        `<a class="hot-row-title" href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>` +
+        `<span class="hot-row-meta">${escapeHtml(item.category)}  ${escapeHtml(item.source)}</span>` +
+        `<span class="hot-row-score">重要度 ${escapeHtml(item.score)}</span>` +
         '</li>',
     )
     .join('')
-  root.innerHTML =
-    '<div class="page-head"><h1 class="page-title">热点榜</h1><p class="page-sub">按重要度分数从高到低排列</p></div>' +
-    (rows ? `<ol class="hot-list">${rows}</ol>` : '<p class="empty">暂时没有可排序的信息。</p>')
+  return (
+    '<section class="hot-panel" aria-labelledby="hot-panel-title">' +
+    `<div class="hot-panel-head"><h2 id="hot-panel-title">当前热点</h2><a href="#/hot">完整榜单</a></div>` +
+    `<ol class="hot-rows">${rows}</ol>` +
+    '</section>'
+  )
 }
 
-/** 行业日报：按日期汇编当天重要信息，不调用模型。 */
-function renderDailyView(root) {
-  const items = sortFeed(state.data?.items ?? [])
-  const days = groupByDay(items).slice(0, 12)
-  const html = days
-    .map(([day, rows]) => {
-      const top = [...rows].sort((a, b) => b.score - a.score).slice(0, 6)
-      const list = top
-        .map(
-          (item, index) =>
-            '<li class="daily-item">' +
-            `<span class="daily-rank" aria-hidden="true">${index + 1}</span>` +
-            `<div class="daily-body"><h3><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>` +
-            `<p class="daily-meta"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.source)}</span><span>重要度 ${escapeHtml(item.score)}</span></p></div>` +
-            favButton(item) +
-            '</li>',
-        )
-        .join('')
-      return (
-        `<section class="daily-day"><div class="day-head"><h2 class="day-title"><time datetime="${escapeHtml(day)}">${escapeHtml(dayLabel(day))}</time></h2><span class="day-count">共 ${rows.length} 条</span></div>` +
-        `<ol class="daily-list">${list}</ol></section>`
-      )
-    })
+/** 「精选」「全部动态」视图；返回后只重绘列表区域，避免搜索输入框失焦。 */
+function renderFeedView(root, mode) {
+  const all = state.data?.items ?? []
+  let title = '全部行业动态'
+  if (mode === 'selected') title = '精选'
+  else if (mode === 'all' && state.tab !== 'all') {
+    title = `${TABS.find((tab) => tab.key === state.tab)?.label ?? ''}动态`.trim()
+  }
+
+  /** 每次都从最新状态（标签、搜索词）取条目。 */
+  const computeItems = () => {
+    const base = mode === 'selected' ? all.filter((item) => item.score >= SELECTED_FLOOR) : all
+    return sortFeed(byKeyword(base.filter((item) => matchesTab(item, state.tab)), state.keyword))
+  }
+
+  root.innerHTML =
+    feedHeaderHtml(title) +
+    (mode === 'selected' ? hotPanelHtml() : '') +
+    `<div id="feed-body">${timelineHtml(computeItems())}</div>`
+
+  state.refreshFeed = () => {
+    const body = document.getElementById('feed-body')
+    if (body) body.innerHTML = timelineHtml(computeItems())
+  }
+}
+
+/** 热点榜：前三名焦点卡 + 其余排行列表，按重要度排序取前 20 条。 */
+function renderHotView(root) {
+  const top = [...(state.data?.items ?? [])]
+    .sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, HOT_LIMIT)
+  const generated = timeText(state.data?.generatedAt)
+  if (!top.length) {
+    root.innerHTML =
+      '<div class="page-head"><h1 class="page-title">行业热点榜</h1></div><p class="empty">暂时没有可排序的信息。</p>'
+    return
+  }
+
+  /** 单张焦点卡（前三名）的 HTML。 */
+  const featureCard = (item, index) => {
+    const summary = item.summary ? `<p class="hot-card-summary">${escapeHtml(item.summary)}</p>` : ''
+    return (
+      `<article class="hot-card${index === 0 ? ' hot-card-lead' : ''}">` +
+      `<div class="hot-card-top"><span class="hot-card-rank">NO.${String(index + 1).padStart(2, '0')}</span>` +
+      (item.score >= SELECTED_FLOOR ? '<span class="tag tag-picked">精选</span>' : '') +
+      '<span class="hot-card-score">重要度 ' + escapeHtml(item.score) + '</span></div>' +
+      `<h2 class="hot-card-title"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h2>` +
+      summary +
+      `<p class="hot-card-meta"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.source)}</span><span>${escapeHtml(item.publishedAt)}</span></p>` +
+      '</article>'
+    )
+  }
+
+  const more = top
+    .slice(3)
+    .map(
+      (item, index) =>
+        '<li class="hot-more-row">' +
+        `<span class="hot-more-rank" aria-hidden="true">${String(index + 4).padStart(2, '0')}</span>` +
+        `<div class="hot-more-body"><h3><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>` +
+        `<p class="hot-more-meta"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.source)}</span><span>${escapeHtml(item.publishedAt)}</span></p></div>` +
+        `<span class="hot-more-score">${escapeHtml(item.score)}</span>` +
+        '</li>',
+    )
     .join('')
+
   root.innerHTML =
-    '<div class="page-head"><h1 class="page-title">行业日报</h1><p class="page-sub">按日期汇总当天的重要信息</p></div>' +
-    (html || '<p class="empty">暂无信息。</p>')
+    '<div class="page-head hot-page-head"><div><h1 class="page-title">行业热点榜</h1>' +
+    `<p class="page-sub">按重要度分数从高到低排列${generated ? `，数据更新于 ${escapeHtml(generated)}` : ''}</p></div>` +
+    '<span class="head-note">共 ' +
+    top.length +
+    ' 条</span></div>' +
+    '<div class="hot-grid">' +
+    featureCard(top[0], 0) +
+    (top[1] ? featureCard(top[1], 1) : '') +
+    (top[2] ? featureCard(top[2], 2) : '') +
+    '</div>' +
+    (more
+      ? `<div class="section-line"><h2>继续看 No.04-${String(top.length).padStart(2, '0')}</h2></div><ol class="hot-more">${more}</ol>`
+      : '')
 }
 
-/** 主题：按分类聚合，展示数量与最近三条标题。 */
-function renderTopicsView(root) {
-  const items = state.data?.items ?? []
+/** 计算某一日期所在周的周一（yyyy-MM-dd）。 */
+function weekStart(dateStr) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr ?? '')
+  if (!match) return dateStr
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+  const day = date.getUTCDay()
+  const offset = day === 0 ? -6 : 1 - day
+  date.setUTCDate(date.getUTCDate() + offset)
+  return date.toISOString().slice(0, 10)
+}
+
+/** 周起始日加 6 天的日期字符串。 */
+function weekEnd(start) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(start ?? '')
+  if (!match) return start
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])))
+  date.setUTCDate(date.getUTCDate() + 6)
+  return date.toISOString().slice(0, 10)
+}
+
+/** 按日报/周报/月报口径把条目归入周期，周期按时间倒序返回。 */
+function buildPeriods(items, period) {
   const groups = new Map()
   for (const item of items) {
-    if (!groups.has(item.categoryKey)) groups.set(item.categoryKey, { name: item.category, items: [] })
-    groups.get(item.categoryKey).items.push(item)
+    let key = item.publishedAt
+    if (period === 'week') key = weekStart(item.publishedAt)
+    else if (period === 'month') key = item.publishedAt.slice(0, 7)
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(item)
   }
-  const cards = [...groups.entries()]
-    .sort((a, b) => b[1].items.length - a[1].items.length)
-    .map(([key, group]) => {
-      const recent = sortFeed(group.items).slice(0, 3)
-      const links = recent
-        .map(
-          (item) =>
-            `<li><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></li>`,
-        )
-        .join('')
-      return (
-        '<article class="topic-card">' +
-        `<div class="topic-head"><h2><a href="#/all/${escapeHtml(key)}">${escapeHtml(group.name)}</a></h2><span class="topic-count">${group.items.length} 条</span></div>` +
-        `<ul class="topic-list">${links}</ul>` +
-        '</article>'
-      )
+  return [...groups.entries()]
+    .map(([key, rows]) => {
+      const sorted = [...rows].sort((a, b) => b.score - a.score || b.publishedAt.localeCompare(a.publishedAt))
+      let label = dayLabel(key)
+      let short = { main: key.slice(8, 10), sub: weekdayName(key).replace('星期', '周') }
+      if (period === 'week') {
+        const end = weekEnd(key)
+        label = `${shortDay(key)} — ${shortDay(end)}`
+        short = { main: `${shortDay(key).replace('月', '/').replace('日', '')}`, sub: '周' }
+      } else if (period === 'month') {
+        const [year, month] = key.split('-')
+        label = `${year}年${Number(month)}月`
+        short = { main: `${Number(month)}月`, sub: year }
+      }
+      return { key, label, short, items: sorted, headline: sorted[0]?.title ?? '' }
     })
-    .join('')
-  root.innerHTML =
-    '<div class="page-head"><h1 class="page-title">主题</h1><p class="page-sub">按领域分类查看最近的信息</p></div>' +
-    `<div class="topic-grid">${cards}</div>`
+    .sort((a, b) => b.key.localeCompare(a.key))
 }
 
-/** 模型榜表格行与「暂不排名」列表的 HTML；随模型搜索框输入局部刷新。 */
+/** 行业日报视图：左侧周期列表 + 右侧报告版面（日报 / 周报 / 月报）。 */
+function renderDailyView(root) {
+  const all = sortFeed(state.data?.items ?? [])
+  const period = state.dailyPeriod
+  const periods = buildPeriods(all, period)
+  if (!periods.length) {
+    root.innerHTML =
+      '<div class="page-head"><h1 class="page-title">行业日报</h1></div><p class="empty">暂无信息。</p>'
+    return
+  }
+  if (!periods.some((entry) => entry.key === state.dailyKey)) state.dailyKey = periods[0].key
+  const current = periods.find((entry) => entry.key === state.dailyKey) ?? periods[0]
+  const periodWord = period === 'day' ? '行业日报' : period === 'week' ? '行业周报' : '行业月报'
+  const items = current.items
+  const sources = new Set(items.map((item) => item.source)).size
+  const picked = items.filter((item) => item.score >= SELECTED_FLOOR).length
+  const chars = items.reduce((sum, item) => sum + (item.summary?.length ?? 0) + item.title.length, 0)
+  const minutes = Math.max(1, Math.round(chars / 400))
+  const lead = items[0]
+  const points = items.slice(1, 1 + DAILY_POINTS)
+
+  const tabs = [
+    { key: 'day', label: '日报' },
+    { key: 'week', label: '周报' },
+    { key: 'month', label: '月报' },
+  ]
+    .map(
+      (tab) =>
+        `<button type="button" class="tab${tab.key === period ? ' active' : ''}" data-daily-period="${tab.key}" aria-selected="${tab.key === period}">${tab.label}</button>`,
+    )
+    .join('')
+
+  const periodList = periods
+    .slice(0, 16)
+    .map(
+      (entry) =>
+        `<button type="button" class="period-item${entry.key === current.key ? ' active' : ''}" data-daily-key="${escapeHtml(entry.key)}">` +
+        `<span class="period-date"><b>${escapeHtml(entry.short.main)}</b><small>${escapeHtml(entry.short.sub)}</small></span>` +
+        `<span class="period-headline">${escapeHtml(entry.headline)}</span></button>`,
+    )
+    .join('')
+
+  const pointItems = points
+    .map(
+      (item, index) =>
+        '<li class="point-item">' +
+        `<span class="point-rank" aria-hidden="true">${index + 1}</span>` +
+        `<div class="point-body"><h4><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h4>` +
+        `<p class="point-meta"><span>${escapeHtml(item.source)}</span><span>重要度 ${escapeHtml(item.score)}</span></p></div>` +
+        '</li>',
+    )
+    .join('')
+
+  root.innerHTML =
+    '<div class="daily-layout">' +
+    '<aside class="daily-side" aria-label="往期列表">' +
+    `<div class="daily-tabs" role="tablist">${tabs}</div>` +
+    '<div class="daily-side-title">往期</div>' +
+    `<div class="period-list">${periodList}</div>` +
+    '</aside>' +
+    '<article class="daily-sheet">' +
+    '<header class="sheet-head">' +
+    `<div class="sheet-topline"><span>${escapeHtml(current.label)}</span><span>行业情报 每日要闻</span><span>按${period === 'day' ? '日' : period === 'week' ? '周' : '月'}汇编</span></div>` +
+    `<div class="sheet-masthead"><h1>${escapeHtml(periodWord)}</h1><p>管道观察 行业情报</p></div>` +
+    `<p class="sheet-range">收录范围：${escapeHtml(current.label)}</p>` +
+    '</header>' +
+    '<dl class="sheet-stats">' +
+    `<div><dt>件大事</dt><dd>${items.length}</dd></div>` +
+    `<div><dt>个来源</dt><dd>${sources}</dd></div>` +
+    `<div><dt>条精选</dt><dd>${picked}</dd></div>` +
+    `<div><dt>分钟读完</dt><dd>${minutes}</dd></div>` +
+    '</dl>' +
+    '<div class="sheet-body">' +
+    '<section class="sheet-lead"><h3>头条</h3>' +
+    `<article class="lead-card"><h4><a href="${safeUrl(lead.url)}" target="_blank" rel="noopener">${escapeHtml(lead.title)}</a></h4>` +
+    (lead.summary ? `<p>${escapeHtml(lead.summary)}</p>` : '') +
+    `<p class="lead-meta"><span>${escapeHtml(lead.category)}</span><span>${escapeHtml(lead.source)}</span><span>重要度 ${escapeHtml(lead.score)}</span></p></article>` +
+    '</section>' +
+    '<section class="sheet-points"><h3>今日看点</h3>' +
+    (pointItems ? `<ol class="point-list">${pointItems}</ol>` : '<p class="empty">本期暂无更多看点。</p>') +
+    '</section>' +
+    '</div>' +
+    '</article>' +
+    '</div>'
+}
+
+/** 模型榜表格与筛选状态的 HTML；随搜索框与筛选按钮输入局部刷新。 */
 function modelsBodyHtml() {
   const models = state.models
   if (!models) return '<p class="empty">模型榜数据暂未生成，请稍后刷新重试。</p>'
+  const boards = models.boards ?? []
+  const board = boards.find((entry) => entry.key === state.modelBoard) ?? boards[0]
+  if (!board) return '<p class="empty">模型榜数据暂未生成，请稍后刷新重试。</p>'
   const keyword = state.modelKeyword.trim().toLowerCase()
-  const rows = (models.items ?? []).filter(
-    (item) => !keyword || `${item.name} ${item.vendor}`.toLowerCase().includes(keyword),
-  )
+  const rows = (board.items ?? []).filter((item) => {
+    if (state.modelOpenSource && !item.openSource) return false
+    if (state.modelDomestic && !DOMESTIC_VENDORS.has(item.vendor)) return false
+    if (!keyword) return true
+    return `${item.name} ${item.vendor}`.toLowerCase().includes(keyword)
+  })
   const body = rows
     .map(
       (item) =>
         '<tr>' +
         `<td class="num">${String(item.rank).padStart(2, '0')}</td>` +
-        `<td class="model-cell"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a></td>` +
-        `<td>${escapeHtml(item.vendor)}</td>` +
-        `<td class="num">${item.score === null ? '—' : escapeHtml(item.score.toFixed(1))}</td>` +
-        `<td class="num">${escapeHtml(item.releaseDate)}</td>` +
-        `<td class="price-cell">${escapeHtml(item.price)}</td>` +
+        `<td class="model-cell"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>` +
+        `<small>${escapeHtml(item.vendor)}${item.openSource ? ' · 开源权重' : ''}</small></td>` +
+        `<td class="num">${escapeHtml(item.releaseDate || '—')}</td>` +
+        `<td class="coverage-cell"><span>${escapeHtml(item.evalCount || '—')}</span><small>${escapeHtml(item.coverage)}</small></td>` +
+        `<td class="num">${escapeHtml(item.cachePrice || '—')}</td>` +
+        `<td class="num">${escapeHtml(item.inputPrice || '—')}</td>` +
+        `<td class="num">${escapeHtml(item.outputPrice || '—')}</td>` +
+        `<td class="num score-cell">${item.score === null ? '—' : escapeHtml(item.score.toFixed(1))}</td>` +
         '</tr>',
     )
     .join('')
-  const table = rows
-    ? '<div class="table-wrap"><table class="data-table"><caption class="sr-only">AIHOT 大模型综合榜</caption>' +
-      '<thead><tr><th scope="col">名次</th><th scope="col">模型</th><th scope="col">厂商</th><th scope="col">评分</th><th scope="col">上线日期</th><th scope="col">官方 API 价格（每百万 Token）</th></tr></thead>' +
+  const table = rows.length
+    ? '<div class="table-wrap"><table class="data-table"><caption class="sr-only">AIHOT 模型榜（' +
+      escapeHtml(board.label) +
+      '）</caption>' +
+      '<thead><tr><th scope="col">名次</th><th scope="col">模型</th><th scope="col">上线日期</th><th scope="col">评测覆盖</th><th scope="col">缓存命中</th><th scope="col">输入价格</th><th scope="col">输出价格</th><th scope="col">AIHOT 评分</th></tr></thead>' +
       `<tbody>${body}</tbody></table></div>`
     : '<p class="empty">没有匹配的模型。</p>'
-  const unranked = (models.unranked ?? [])
+
+  const unrankedRows = (models.unranked ?? [])
     .map(
       (item) =>
         '<li>' +
@@ -410,28 +545,78 @@ function modelsBodyHtml() {
         '</li>',
     )
     .join('')
-  return (
-    table +
-    (unranked
-      ? `<section class="unranked"><h2>有成绩、暂不排名</h2><ul class="unranked-list">${unranked}</ul></section>`
-      : '')
-  )
+  const unranked =
+    state.modelBoard === 'general' && unrankedRows
+      ? `<section class="unranked"><h2>有成绩、暂不排名</h2><ul class="unranked-list">${unrankedRows}</ul></section>`
+      : ''
+  return table + unranked
 }
 
-/** 模型榜视图：数据来自 aihot.news/leaderboard.md。 */
+/** 模型榜视图：五个榜单切换、搜索、开源/国产筛选与价格列。 */
 function renderModelsView(root) {
-  const source = state.models?.source ?? { name: 'AIHOT 模型榜', url: 'https://aihot.news/leaderboard' }
-  const updated = state.models?.updatedAt ? `，更新于 ${escapeHtml(state.models.updatedAt)}（北京时间）` : ''
-  const evaluation = state.models?.evaluation ? `，${escapeHtml(state.models.evaluation)}` : ''
+  const models = state.models
+  const boards = models?.boards ?? []
+  const board = boards.find((entry) => entry.key === state.modelBoard) ?? boards[0]
+  const updated = models?.updatedAt ? `，更新于 ${escapeHtml(models.updatedAt)}（北京时间）` : ''
+  const evaluation = models?.evaluation ? `，${escapeHtml(models.evaluation)}` : ''
+  const tabs = boards
+    .map(
+      (entry) =>
+        `<button type="button" class="tab${entry.key === (board?.key ?? 'general') ? ' active' : ''}" data-model-board="${escapeHtml(entry.key)}" aria-selected="${entry.key === (board?.key ?? 'general')}">${escapeHtml(entry.label)}</button>`,
+    )
+    .join('')
+  const summary = board?.summary
+    ? `<p class="source-note">${escapeHtml(board.summary)} 数据来自 <a href="${safeUrl(board.url)}" target="_blank" rel="noopener">AIHOT 模型榜</a>${updated}${evaluation}。</p>`
+    : `<p class="source-note">数据来自 <a href="${safeUrl(models?.source?.url ?? 'https://aihot.news/leaderboard')}" target="_blank" rel="noopener">AIHOT 模型榜</a>${updated}${evaluation}。</p>`
+
   root.innerHTML =
-    '<div class="page-head"><h1 class="page-title">模型榜</h1>' +
-    `<p class="source-note">数据来自 <a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.name)}</a>${updated}${evaluation}。评分不是正确率，相差不到 3 分时先后可能变化。</p>` +
-    '<div class="head-tools"><div></div><label class="search-box"><span class="sr-only">搜索模型或厂商</span>' +
-    `<input id="models-search" type="search" placeholder="搜索模型或厂商" value="${escapeHtml(state.modelKeyword)}" autocomplete="off"></label></div></div>` +
+    '<div class="page-head head-with-actions"><h1 class="page-title">大模型排行榜</h1>' +
+    '<div class="head-links"><a href="https://aihot.news/leaderboard/sources" target="_blank" rel="noopener">评测来源</a>' +
+    '<a href="https://aihot.news/leaderboard/rules" target="_blank" rel="noopener">排序怎么算</a></div></div>' +
+    `<div class="tabs board-tabs" role="tablist" aria-label="榜单分类">${tabs}</div>` +
+    summary +
+    '<div class="model-controls">' +
+    `<span class="board-count">${escapeHtml(board?.label ?? '综合')}榜 ${board?.items?.length ?? 0} 个模型</span>` +
+    '<label class="search-box"><span class="sr-only">搜索模型</span>' +
+    `<input id="models-search" type="search" placeholder="搜索模型" value="${escapeHtml(state.modelKeyword)}" autocomplete="off"></label>` +
+    `<button type="button" class="filter-btn" data-model-filter="openSource" aria-pressed="${state.modelOpenSource}">开源模型</button>` +
+    `<button type="button" class="filter-btn" data-model-filter="domestic" aria-pressed="${state.modelDomestic}">国产模型</button>` +
+    '</div>' +
     `<div id="models-body">${modelsBodyHtml()}</div>`
 }
 
-/** 重置监控视图：数据来自 aihot.news/codex-reset.md 与 /codex-reset 页统计。 */
+/** 生成重置日历 HTML：以最近有记录的月份为基准，标出有重置/发卡记录的日期并链接到 AIHOT 历史页。 */
+function calendarHtml(reset) {
+  const dates = reset.calendarDates ?? []
+  if (!dates.length) return '<p class="empty">暂无日历数据。</p>'
+  const latest = dates[0]
+  const [year, month] = latest.split('-').map(Number)
+  const marked = new Set(dates)
+  const first = new Date(Date.UTC(year, month - 1, 1))
+  const total = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const offset = (first.getUTCDay() + 6) % 7
+  const cells = []
+  for (let i = 0; i < offset; i += 1) cells.push('<span class="cal-day cal-empty" aria-hidden="true"></span>')
+  for (let day = 1; day <= total; day += 1) {
+    const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    if (marked.has(iso)) {
+      cells.push(
+        `<a class="cal-day cal-marked" href="https://aihot.news/codex-reset/history/${iso}" target="_blank" rel="noopener" aria-label="${iso} 有重置记录">${day}</a>`,
+      )
+    } else {
+      cells.push(`<span class="cal-day">${day}</span>`)
+    }
+  }
+  const weekdays = ['一', '二', '三', '四', '五', '六', '日']
+    .map((name) => `<span class="cal-weekday">${name}</span>`)
+    .join('')
+  return (
+    `<div class="calendar"><div class="calendar-head"><h3>${year} 年 ${month} 月</h3><span>本月有记录 ${dates.filter((date) => date.startsWith(`${year}-${String(month).padStart(2, '0')}`)).length} 天</span></div>` +
+    `<div class="cal-grid">${weekdays}${cells.join('')}</div></div>`
+  )
+}
+
+/** 重置监控视图：上一轮重置状态、最近原帖、四项统计、重置日历与最近记录。 */
 function renderResetView(root) {
   const reset = state.reset
   if (!reset) {
@@ -450,50 +635,70 @@ function renderResetView(root) {
     .filter(([key]) => stats[key])
     .map(([key, label]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(stats[key])}</dd></div>`)
     .join('')
-  const pending = (reset.pending ?? []).map((line) => `<li>${escapeHtml(line)}</li>`).join('')
-  const records = (reset.records ?? [])
-    .map((record) => {
-      const details = (record.details ?? [])
-        .map((detail) => {
-          const label = detail.label ? `<span class="detail-label">${escapeHtml(detail.label)}</span>` : ''
-          const link = detail.link
-            ? ` <a href="${safeUrl(detail.link)}" target="_blank" rel="noopener">查看原帖</a>`
-            : ''
-          return `<li>${label}${escapeHtml(detail.value)}${link}</li>`
-        })
-        .join('')
-      return (
+  const records = reset.records ?? []
+  const latest = records[0]
+  const pendingText = (reset.pending ?? []).join(' ') || '暂无新的待生效预告。'
+  const scope = latest?.details?.find((detail) => detail.label === '适用范围')?.value ?? '未说明适用范围'
+  const headline = stats.lastReset ? `上一次额度重置：${stats.lastReset}确认` : '暂无额度重置记录'
+
+  const detailLine = (detail) => {
+    const link = detail.link ? ` <a href="${safeUrl(detail.link)}" target="_blank" rel="noopener">查看原帖</a>` : ''
+    const label = detail.label ? `<span class="detail-label">${escapeHtml(detail.label)}</span>` : ''
+    return `<li>${label}${escapeHtml(detail.value)}${link}</li>`
+  }
+  const tweet = latest
+    ? '<aside class="reset-tweet">' +
+      `<div class="record-head"><span class="tag">${escapeHtml(latest.kind)}</span><h3>${escapeHtml(latest.title)}</h3></div>` +
+      `<ul class="record-details">${(latest.details ?? []).map(detailLine).join('')}</ul>` +
+      '</aside>'
+    : ''
+
+  const recordCards = records
+    .map(
+      (record) =>
         '<article class="record">' +
         `<div class="record-head"><span class="tag">${escapeHtml(record.kind)}</span><h3>${escapeHtml(record.title)}</h3></div>` +
-        `<ul class="record-details">${details}</ul>` +
-        '</article>'
-      )
-    })
+        `<ul class="record-details">${(record.details ?? []).map(detailLine).join('')}</ul>` +
+        '</article>',
+    )
     .join('')
   const checked = reset.checkedAt ? `，最近一次完整核对：北京时间 ${escapeHtml(reset.checkedAt)}` : ''
-  const notice = reset.notice ? `。${escapeHtml(reset.notice)}` : ''
+  const notice = reset.notice ? ` ${escapeHtml(reset.notice)}` : ''
+
   root.innerHTML =
-    '<div class="page-head"><h1 class="page-title">重置监控</h1>' +
-    `<p class="source-note">数据来自 <a href="${safeUrl(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.name)}</a>${checked}${notice}</p></div>` +
-    (statRows ? `<dl class="stat-grid">${statRows}</dl>` : '') +
-    '<section class="reset-section"><h2>正在等待生效的预告</h2>' +
-    (pending ? `<ul class="pending-list">${pending}</ul>` : '<p class="empty">目前没有相关预告。</p>') +
+    '<div class="page-head reset-page-head"><div><h1 class="page-title">重置监控</h1>' +
+    `<p class="page-sub">监控 Codex 额度重置与重置卡发放的公告和到账核实，全部为北京时间${checked}。${notice}</p></div>` +
+    '<span class="head-note">全部为北京时间</span></div>' +
+    '<div class="product-tabs" role="tablist" aria-label="监控产品"><span class="product-tab active" role="tab" aria-selected="true">Codex</span></div>' +
+    '<section class="reset-hero">' +
+    '<div class="reset-main">' +
+    `<p class="reset-pending">${escapeHtml(pendingText)}</p>` +
+    `<h2 class="reset-headline">${escapeHtml(headline)}</h2>` +
+    `<p class="reset-scope">适用范围：${escapeHtml(scope)}</p>` +
+    '<p class="reset-note">确认帖时间不代表精确到账时间。不预测尚未宣布的下一次重置。</p>' +
+    '</div>' +
+    tweet +
     '</section>' +
-    '<section class="reset-section"><h2>最近 7 天</h2>' +
-    (records || '<p class="empty">最近 7 天没有记录。</p>') +
-    '</section>'
+    (statRows ? `<dl class="stat-grid">${statRows}</dl>` : '') +
+    '<p class="stat-note">推算记录也计入统计。数据来自 <a href="' +
+    safeUrl(source.url) +
+    '" target="_blank" rel="noopener">' +
+    escapeHtml(source.name) +
+    '</a>。</p>' +
+    `<section class="calendar-section"><div class="section-line"><h2>重置日历</h2><p>点日期查看当天的重置、发卡和原帖</p></div>${calendarHtml(reset)}</section>` +
+    `<section class="reset-section"><h2>最近记录</h2>${recordCards || '<p class="empty">最近没有记录。</p>'}</section>`
 }
 
 /** 根据当前 hash 路由渲染视图；切换路由时重置该视图的搜索词。 */
 function render() {
   const route = parseRoute()
   const changed = state.route !== route.name
-  state.route = route.name
   if (changed) {
     state.keyword = ''
     state.modelKeyword = ''
   }
   if (route.name === 'all') state.tab = TABS.some((tab) => tab.key === route.sub) ? route.sub : 'all'
+  state.route = route.name
   renderNav(route.name)
 
   const root = document.getElementById('view-root')
@@ -506,14 +711,19 @@ function render() {
   if (route.name === 'selected') renderFeedView(root, 'selected')
   else if (route.name === 'hot') renderHotView(root)
   else if (route.name === 'daily') renderDailyView(root)
-  else if (route.name === 'topics') renderTopicsView(root)
-  else if (route.name === 'favorites') renderFeedView(root, 'favorites')
   else if (route.name === 'models') renderModelsView(root)
   else if (route.name === 'reset') renderResetView(root)
   else renderFeedView(root, 'all')
 }
 
-/** 绑定全局事件：路由变化、标签切换、搜索输入、收藏按钮。 */
+/** 仅刷新模型榜表格区域（保留搜索框焦点）。 */
+function refreshModelsBody() {
+  if (state.route !== 'models') return
+  const body = document.getElementById('models-body')
+  if (body) body.innerHTML = modelsBodyHtml()
+}
+
+/** 绑定全局事件：路由变化、标签切换、搜索输入、日报周期与模型筛选。 */
 function bindEvents() {
   window.addEventListener('hashchange', () => {
     render()
@@ -533,17 +743,32 @@ function bindEvents() {
       }
       return
     }
-    const fav = event.target.closest('button[data-fav]')
-    if (fav) {
-      const id = fav.dataset.fav
-      if (state.favs.has(id)) state.favs.delete(id)
-      else state.favs.add(id)
-      saveFavs()
-      for (const button of document.querySelectorAll(`button[data-fav="${CSS.escape(id)}"]`)) {
-        button.setAttribute('aria-pressed', String(state.favs.has(id)))
-        button.setAttribute('aria-label', `${state.favs.has(id) ? '取消收藏' : '收藏'}`)
-      }
-      if (state.route === 'favorites' && state.refreshFeed) state.refreshFeed()
+    const periodButton = event.target.closest('button[data-daily-period]')
+    if (periodButton) {
+      state.dailyPeriod = periodButton.dataset.dailyPeriod
+      state.dailyKey = ''
+      renderDailyView(document.getElementById('view-root'))
+      return
+    }
+    const keyButton = event.target.closest('button[data-daily-key]')
+    if (keyButton) {
+      state.dailyKey = keyButton.dataset.dailyKey
+      renderDailyView(document.getElementById('view-root'))
+      return
+    }
+    const boardButton = event.target.closest('button[data-model-board]')
+    if (boardButton) {
+      state.modelBoard = boardButton.dataset.modelBoard
+      renderModelsView(document.getElementById('view-root'))
+      return
+    }
+    const filterButton = event.target.closest('button[data-model-filter]')
+    if (filterButton) {
+      const key = filterButton.dataset.modelFilter
+      if (key === 'openSource') state.modelOpenSource = !state.modelOpenSource
+      if (key === 'domestic') state.modelDomestic = !state.modelDomestic
+      filterButton.setAttribute('aria-pressed', String(Boolean(state[key === 'openSource' ? 'modelOpenSource' : 'modelDomestic'])))
+      refreshModelsBody()
     }
   })
 
@@ -555,15 +780,13 @@ function bindEvents() {
       if (state.refreshFeed) state.refreshFeed()
     } else if (target.id === 'models-search') {
       state.modelKeyword = target.value
-      const body = document.getElementById('models-body')
-      if (body) body.innerHTML = modelsBodyHtml()
+      refreshModelsBody()
     }
   })
 }
 
 /** 启动：并行读取三份数据文件，单份失败不阻塞其他视图；渲染默认路由。 */
 async function main() {
-  state.favs = loadFavs()
   const [news, models, reset] = await Promise.allSettled([
     fetch('./data/news.json', { cache: 'no-store' }).then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
