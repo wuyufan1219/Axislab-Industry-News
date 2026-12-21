@@ -31,21 +31,42 @@ const HOT_LIMIT = 20
 const DAILY_POINTS = 8
 /** 厂商名到本地 Logo 文件名的映射；未收录的厂商回退为厂商首字徽章。 */
 const VENDOR_LOGOS = {
-  OpenAI: 'openai',
-  Anthropic: 'anthropic',
-  Google: 'google',
-  Meta: 'meta',
-  Alibaba: 'qianwen',
-  DeepSeek: 'deepseek',
-  'Z.ai': 'z-ai',
-  'Moonshot AI': 'moonshot',
-  xAI: 'xai',
-  Tencent: 'tencent',
-  StepFun: 'stepfun',
-  'Mistral AI': 'mistral',
-  Xiaomi: 'xiaomi-mimo',
-  MiniMax: 'minimax',
-  Baidu: 'ernie',
+  OpenAI: 'openai.svg',
+  Anthropic: 'anthropic.svg',
+  Google: 'google.svg',
+  Meta: 'meta.svg',
+  Alibaba: 'qianwen.svg',
+  DeepSeek: 'deepseek.svg',
+  'Z.ai': 'z-ai.svg',
+  'Moonshot AI': 'moonshot.svg',
+  xAI: 'xai.svg',
+  Tencent: 'tencent.svg',
+  StepFun: 'stepfun.svg',
+  'Mistral AI': 'mistral.svg',
+  Xiaomi: 'xiaomi-mimo.svg',
+  MiniMax: 'minimax.svg',
+  Baidu: 'ernie.svg',
+  Amazon: 'amazon.svg',
+  InclusionAI: 'inclusionai.png',
+  'Thinking Machines Lab': 'thinkingmachines.png',
+}
+
+/** 信源名称到站点图标的映射（按关键字匹配，覆盖同名分栏）；未命中时回退为来源首字。 */
+const SOURCE_ICONS = [
+  { match: '国家管网', file: 'pipechina.png' },
+  { match: '国际燃气网', file: 'gas-in-en.png' },
+  { match: '超图软件', file: 'supermap.png' },
+  { match: '中望软件', file: 'zwsoft.png' },
+  { match: '浩辰CAD', file: 'gstarcad.png' },
+  { match: '泰伯网', file: '3snews.png' },
+  { match: '量子位', file: 'qbitai.png' },
+  { match: 'InfoQ', file: 'infoq.png' },
+]
+
+/** 按信源名称找本地图标路径；没有映射时返回空串，由调用方回退文字首字。 */
+function sourceIcon(source) {
+  const hit = SOURCE_ICONS.find((entry) => String(source ?? '').includes(entry.match))
+  return hit ? `./assets/sources/${hit.file}` : ''
 }
 
 /** 模型榜国产厂商判断用名单（按厂商名匹配）。 */
@@ -218,7 +239,10 @@ function entryHtml(item) {
   const picked = item.score >= SELECTED_FLOOR ? '<span class="tag tag-picked">精选</span>' : ''
   const comboTag = combo ? `<span class="tag tag-combo">${escapeHtml(combo)}</span>` : ''
   const summary = item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ''
-  const avatar = `<span class="source-avatar" aria-hidden="true">${escapeHtml((item.source || '来').trim().slice(0, 1))}</span>`
+  const iconUrl = sourceIcon(item.source)
+  const avatar = iconUrl
+    ? `<span class="source-avatar has-logo" aria-hidden="true"><img src="${iconUrl}" alt="" width="16" height="16" /></span>`
+    : `<span class="source-avatar" aria-hidden="true">${escapeHtml((item.source || '来').trim().slice(0, 1))}</span>`
   const scoreHigh = item.score >= 80 ? ' high' : ''
   return (
     '<li><article class="entry">' +
@@ -558,7 +582,7 @@ function modelsBodyHtml() {
   const logoBadge = (vendor) => {
     const slug = VENDOR_LOGOS[vendor]
     if (slug) {
-      return `<span class="model-badge" aria-hidden="true"><img src="./assets/logos/${slug}.svg" alt="" width="20" height="20" /></span>`
+      return `<span class="model-badge" aria-hidden="true"><img src="./assets/logos/${slug}" alt="" width="20" height="20" /></span>`
     }
     return `<span class="model-badge" aria-hidden="true">${escapeHtml((vendor || '?').trim().slice(0, 1))}</span>`
   }

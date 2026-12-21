@@ -63,7 +63,8 @@
 |---|---|
 | `index.html`、`assets/` | 静态站点（`assets/style.css` 含对照 aihot.news 量测后的设计变量，`assets/app.js` 负责路由与六个视图） |
 | `assets/brand/` | 轴枢（Axislab）Logo 套件：图标、横版/竖版标志、深色版、单色版、favicon 与预览页 |
-| `assets/logos/` | 模型榜厂商 Logo（15 个厂商 SVG：OpenAI、Anthropic、Google、Meta、DeepSeek、Qwen 等，未收录厂商回退为厂商首字徽章） |
+| `assets/logos/` | 模型榜厂商 Logo（18 家厂商：OpenAI、Anthropic、Google、Meta、DeepSeek、Qwen、Amazon、Thinking Machines Lab、InclusionAI 等，未收录厂商回退为厂商首字徽章） |
+| `assets/sources/` | 信源站点图标（8 个信源：国家管网、国际燃气网、超图软件、中望软件、浩辰CAD、泰伯网、量子位、InfoQ），信息流来源头像显示对应图标 |
 | `data/news.json` | 最近一次行业新闻采集结果（含 `domains`、`time` 字段） |
 | `data/models.json`、`data/reset.json` | 从 aihot.news 采集的五个模型榜（含评测覆盖与价格列）、重置监控（含日历日期）数据 |
 | `config/sources.json` | 信源、相关性关键词、组合关键词、噪声词、分类与打分规则 |

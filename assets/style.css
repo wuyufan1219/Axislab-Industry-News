@@ -499,6 +499,7 @@ button:disabled {
 .source-avatar {
   display: inline-grid;
   place-items: center;
+  flex: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -507,6 +508,19 @@ button:disabled {
   font-size: var(--text-caption);
   font-weight: 600;
   line-height: 1;
+}
+
+.source-avatar.has-logo {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--logo-tile);
+}
+
+.source-avatar img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 .entry-source {
