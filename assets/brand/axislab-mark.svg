@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Axislab 轴枢 图标">
+  <!-- Axislab 轴枢：十字轴线穿过中心轮毂，表达“轴”与“枢”的核心意象。 -->
+  <rect width="48" height="48" rx="12" fill="#176B75"/>
+  <path d="M24 8v32M8 24h32" stroke="#F4FBFC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="10" fill="#176B75" stroke="#F4FBFC" stroke-width="2"/>
+  <circle cx="24" cy="24" r="3.2" fill="#F4FBFC"/>
+</svg>

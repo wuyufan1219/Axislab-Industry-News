@@ -1,6 +1,21 @@
-# 管道行业观察（Axislab 行业新闻站）
+# 轴枢 Axislab · 管道行业观察（行业新闻站）
 
-石油天然气管道及 CAD、GIS、AI 技术与行业发展的新闻采集与展示站点，是 Axislab 工作台「行业新闻」板块配套的独立仓库。
+石油天然气管道及 CAD、GIS、AI 技术与行业发展的新闻采集与展示站点，是 Axislab 工作台「行业新闻」板块配套的独立仓库。站点品牌为 **轴枢（Axislab）**，Logo 套件位于 `assets/brand/`。
+
+## Logo 套件（以轴枢为主题）
+
+图标以“轴”的十字轴线穿过“枢”的中心轮毂构成，代表轴心与枢纽；提供以下 SVG：
+
+| 文件 | 用途 |
+|---|---|
+| `assets/brand/axislab-mark.svg` | 标准色图标（浅色 / 品牌青底） |
+| `assets/brand/axislab-mark-dark.svg` | 深色背景图标（夜色青底） |
+| `assets/brand/axislab-mark-mono.svg` | 单色线条图标 |
+| `assets/brand/axislab-logo-horizontal.svg` | 横版标志：图标 + 轴枢 + AXISLAB |
+| `assets/brand/axislab-logo-horizontal-dark.svg` | 横版标志深色版 |
+| `assets/brand/axislab-logo-stacked.svg` | 竖版标志（含“行业情报”副标） |
+| `assets/brand/favicon.svg` | 浏览器图标 |
+| `assets/brand/logo-preview.html` | Logo 套件预览页（明暗背景、品牌色与使用说明） |
 
 - 在线站点：<https://wuyufan1219.github.io/Axislab-Industry-News/>
 - 仓库地址：<https://github.com/wuyufan1219/Axislab-Industry-News>
@@ -46,7 +61,8 @@
 
 | 路径 | 内容 |
 |---|---|
-| `index.html`、`assets/` | 静态站点（`assets/style.css` 含设计变量与 Hallmark 设计记录注释，`assets/app.js` 负责路由、视图与收藏） |
+| `index.html`、`assets/` | 静态站点（`assets/style.css` 含对照 aihot.news 量测后的设计变量，`assets/app.js` 负责路由与六个视图） |
+| `assets/brand/` | 轴枢（Axislab）Logo 套件：图标、横版/竖版标志、深色版、单色版、favicon 与预览页 |
 | `data/news.json` | 最近一次行业新闻采集结果（含 `domains`、`time` 字段） |
 | `data/models.json`、`data/reset.json` | 从 aihot.news 采集的五个模型榜（含评测覆盖与价格列）、重置监控（含日历日期）数据 |
 | `config/sources.json` | 信源、相关性关键词、组合关键词、噪声词、分类与打分规则 |

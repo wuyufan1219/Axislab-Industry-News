@@ -89,6 +89,7 @@
       "name": "泰伯网",
       "kind": "html_list",
       "url": "https://www.3snews.net/",
+      "noEnrich": true,
       "itemPattern": "<time class=\"timeago\" datetime=\"(?<date>[^\"]+)\"[^>]*>[^<]*</time>\\s*</p>\\s*<p class=\"title-text\">\\s*<a href=\"(?<href>/newsflashes/\\d+)\"[^>]*>(?<title>[^<]+)</a>"
     },
     {

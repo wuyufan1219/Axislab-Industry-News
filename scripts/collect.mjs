@@ -42,12 +42,13 @@ function decodeEntities(text) {
     .replace(/&amp;/g, '&')
 }
 
-/** 去掉 CDATA 包裹、HTML 标签并压缩空白，摘要只保留纯文本。 */
+/** 去掉 CDATA 包裹、HTML 标签并压缩空白，摘要只保留纯文本。先解码实体再剥标签，避免 RSS 里转义过的标签残留为正文。 */
 function stripTags(html) {
-  const text = String(html ?? '')
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
-  return decodeEntities(text).replace(/\s+/g, ' ').trim()
+  const text = String(html ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  const decoded = decodeEntities(text)
+  return decodeEntities(decoded.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /** 把带 query 的链接归一化：去掉 utm_* 等跟踪参数，避免同一文章被当成两条。 */
@@ -79,8 +80,15 @@ function normalizeDateTime(value) {
   const parsed = Date.parse(text)
   if (Number.isNaN(parsed)) return null
   // 统一按北京时间取日期与时分，避免 UTC 与东八区跨日造成错位。
-  const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', hour12: false })
-    .formatToParts(new Date(parsed))
+  const parts = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    hour12: false,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).formatToParts(new Date(parsed))
   const pick = (type) => parts.find((part) => part.type === type)?.value ?? ''
   return { date: `${pick('year')}-${pick('month')}-${pick('day')}`, time: `${pick('hour')}:${pick('minute')}` }
 }
@@ -262,9 +270,10 @@ function scoreItem(item, category, cfg, source, now) {
 /** 为缺少摘要的靠前条目补取文章页 meta description；失败则保持空摘要。 */
 async function enrichSummary(items, cfg) {
   let count = 0
+  const disabled = new Set(cfg.sources.filter((source) => source.noEnrich).map((source) => source.id))
   for (const item of items) {
     if (count >= cfg.collect.enrichTop) break
-    if (item.summary) continue
+    if (item.summary || disabled.has(item.sourceId)) continue
     count += 1
     try {
       const html = await fetchHtml(item.url, cfg)
@@ -312,6 +321,7 @@ async function main() {
       title: item.title,
       summary: item.summary,
       source: item.source,
+      sourceId: item.sourceId,
       category: category.name,
       categoryKey: category.key,
       domains,
@@ -339,6 +349,8 @@ async function main() {
 
   const byCategory = {}
   for (const item of limited) byCategory[item.category] = (byCategory[item.category] ?? 0) + 1
+  // sourceId 只用于补摘要时判断信源是否禁用补全，写盘前移除，保持数据格式稳定。
+  const outputItems = limited.map(({ sourceId, ...rest }) => rest)
 
   const payload = {
     site: {
@@ -350,7 +362,7 @@ async function main() {
     },
     generatedAt: new Date(now).toISOString(),
     stats: { total: limited.length, byCategory },
-    items: limited,
+    items: outputItems,
   }
 
   await mkdir(path.dirname(outFile), { recursive: true })

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Axislab 轴枢 · Logo 套件预览</title>
+    <style>
+      /* 预览页颜色与正式站点一致：浅色暖纸底、深色夜空底、品牌青 #176B75 / #12CCD8。 */
+      :root {
+        --paper: #faf9f6;
+        --surface: #ffffff;
+        --ink: #1f2a30;
+        --ink-2: #59656b;
+        --line: #e3e6e2;
+        --accent: #176b75;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.7 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+      main { width: min(1080px, calc(100% - 48px)); margin: 0 auto; padding: 40px 0 64px; }
+      h1 { font-size: 26px; margin: 0 0 6px; }
+      .lede { color: var(--ink-2); margin: 0 0 28px; }
+      h2 { font-size: 16px; margin: 32px 0 12px; }
+      .board { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .card { padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 200px; }
+      .card.dark { background: #13191c; border-color: #243239; color: #e7eceb; }
+      .card img { max-width: 100%; height: auto; }
+      .label { color: var(--ink-2); font-size: 12px; }
+      .card.dark .label { color: #89979d; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+      .swatch { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+      .swatch i { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); display: inline-block; }
+      .notes { margin-top: 28px; color: var(--ink-2); font-size: 13px; }
+      .notes li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Axislab 轴枢 · Logo 套件</h1>
+      <p class="lede">以“轴”的十字轴线与“枢”的中心轮毂组合成图标，表达以轴为心、连接四面八方的工程协同平台。</p>
+
+      <h2>主标志（横版 / 竖版）</h2>
+      <div class="board">
+        <div class="card">
+          <img src="./axislab-logo-horizontal.svg" alt="Axislab 轴枢 横版标志" width="340" />
+          <span class="label">横版 · 浅色背景</span>
+        </div>
+        <div class="card dark">
+          <img src="./axislab-logo-horizontal-dark.svg" alt="Axislab 轴枢 横版标志 深色" width="340" />
+          <span class="label">横版 · 深色背景</span>
+        </div>
+        <div class="card">
+          <img src="./axislab-logo-stacked.svg" alt="Axislab 轴枢 竖版标志" width="160" />
+          <span class="label">竖版 · 浅色背景</span>
+        </div>
+      </div>
+
+      <h2>图标与单色版</h2>
+      <div class="board">
+        <div class="card">
+          <img src="./axislab-mark.svg" alt="Axislab 轴枢 图标" width="72" />
+          <span class="label">图标 · 标准色</span>
+        </div>
+        <div class="card dark">
+          <img src="./axislab-mark-dark.svg" alt="Axislab 轴枢 图标 深色" width="72" />
+          <span class="label">图标 · 深色</span>
+        </div>
+        <div class="card">
+          <img src="./axislab-mark-mono.svg" alt="Axislab 轴枢 图标 单色" width="72" />
+          <span class="label">图标 · 单色线条</span>
+        </div>
+        <div class="card">
+          <img src="./favicon.svg" alt="Axislab 轴枢 favicon" width="40" />
+          <span class="label">浏览器图标 favicon</span>
+        </div>
+      </div>
+
+      <h2>品牌色</h2>
+      <div class="swatches">
+        <span class="swatch"><i style="background:#176B75"></i>品牌青 #176B75</span>
+        <span class="swatch"><i style="background:#12CCD8"></i>夜色青 #12CCD8</span>
+        <span class="swatch"><i style="background:#1F2A30"></i>墨色 #1F2A30</span>
+        <span class="swatch"><i style="background:#FAF9F6"></i>暖纸 #FAF9F6</span>
+        <span class="swatch"><i style="background:#13191C"></i>夜空 #13191C</span>
+      </div>
+
+      <ul class="notes">
+        <li>图标含义：垂直与水平的轴线穿过中心轮毂，代表“轴枢”的轴心与枢纽；圆环为枢纽节点，外伸轴线代表连接与传动。</li>
+        <li>中文名使用系统黑体（PingFang SC / 微软雅黑 / Noto Sans SC），英文名 AXISLAB 使用无衬线大写并加大字距。</li>
+        <li>最小尺寸：图标不小于 20px；横版标志宽度不小于 120px。</li>
+        <li>留白：标志四周至少留出图标宽度的四分之一；不要拉伸、描边或更换品牌色。</li>
+      </ul>
+    </main>
+  </body>
+</html>

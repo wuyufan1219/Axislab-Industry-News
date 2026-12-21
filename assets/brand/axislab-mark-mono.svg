@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Axislab 轴枢 图标 单色">
+  <!-- 单色线条版：用于印刷或单色底，仅描边不填充色块。 -->
+  <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="11" fill="none" stroke="#176B75" stroke-width="1.5"/>
+  <path d="M24 9v30M9 24h30" stroke="#176B75" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="9.5" fill="none" stroke="#176B75" stroke-width="2"/>
+  <circle cx="24" cy="24" r="3" fill="#176B75"/>
+</svg>

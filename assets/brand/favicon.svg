@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- 浏览器图标：小尺寸下保留轮毂与轴线，去掉外圈细节以免糊成一团。 -->
+  <rect width="32" height="32" rx="8" fill="#176B75"/>
+  <path d="M16 5v22M5 16h22" stroke="#F4FBFC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="6.4" fill="#176B75" stroke="#F4FBFC" stroke-width="1.8"/>
+  <circle cx="16" cy="16" r="2.2" fill="#F4FBFC"/>
+</svg>

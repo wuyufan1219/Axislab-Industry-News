@@ -6,55 +6,41 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-21T06:58:30.003Z",
+  "generatedAt": "2026-12-21T07:36:55.084Z",
   "stats": {
-    "total": 70,
+    "total": 88,
     "byCategory": {
-      "GIS 与空间信息": 21,
+      "工程与项目": 4,
       "科技与装备": 2,
       "CAD 与设计": 8,
-      "油气与管道": 32,
+      "油气与管道": 50,
+      "GIS 与空间信息": 19,
       "合作与交流": 1,
       "政策与标准": 3,
-      "工程与项目": 2,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "33123753",
-      "title": "WISeSat.Space计划2027年发射后量子卫星",
-      "summary": "泰伯网是一家以新科技、新经济为核心的产业信息服务商，是中国空天产业与时空智能领域信息服务的领导者，拥有国内顶尖的产业数据库、智库和媒体矩阵，具备广泛的政府、企业与国际合作网络。",
+      "id": "33123593",
+      "title": "超低轨商业航天项目落户尚湖",
+      "summary": "",
       "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "category": "工程与项目",
+      "categoryKey": "project",
       "domains": [
+        "project",
         "gis"
       ],
       "publishedAt": "2026-12-21",
-      "time": "12:42",
-      "url": "https://www.3snews.net/newsflashes/33123753",
-      "score": 70
-    },
-    {
-      "id": "33123769",
-      "title": "猎鹰9号为亚马逊再送24颗Leo卫星",
-      "summary": "泰伯网是一家以新科技、新经济为核心的产业信息服务商，是中国空天产业与时空智能领域信息服务的领导者，拥有国内顶尖的产业数据库、智库和媒体矩阵，具备广泛的政府、企业与国际合作网络。",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis"
-      ],
-      "publishedAt": "2026-12-21",
-      "time": "12:34",
-      "url": "https://www.3snews.net/newsflashes/33123769",
-      "score": 70
+      "time": "15:36",
+      "url": "https://www.3snews.net/newsflashes/33123593",
+      "score": 72
     },
     {
       "id": "iwxvzQG1drcwU9A9Nk3o",
       "title": "利用智能手机传感器构建可靠的远程信息处理管道",
-      "summary": "<div align='right'><a href='https://www.infoq.cn/article/iwxvzQG1drcwU9A9Nk3o?utm_source=rss&utm_medium=article'>点击查看原文></a></div>",
+      "summary": "智能手机能够提供大量关于行程的信息，多到令人惊讶，而联网车辆可能会提供额外的信号，例如车速、发动机状态或诊断信息。",
       "source": "InfoQ",
       "category": "科技与装备",
       "categoryKey": "tech",
@@ -62,7 +48,7 @@
         "tech"
       ],
       "publishedAt": "2026-12-19",
-      "time": ":",
+      "time": "18:00",
       "url": "https://www.infoq.cn/article/iwxvzQG1drcwU9A9Nk3o",
       "score": 68
     },
@@ -97,6 +83,21 @@
       "score": 77
     },
     {
+      "id": "shtml",
+      "title": "宁波舟山港船用LNG年加注量首破30万方",
+      "summary": "宁波舟山港船用LNG年加注量首破30万方,近年来，宁波市交通港航管理部门持续深化政策创新，做好LNG加注业务备案服务，落实沿海船用燃料供应备案“全省互认”机制，联动多部门构建高效协同管理服务体系...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-12-14",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706793.shtml",
+      "score": 67
+    },
+    {
       "id": "https://www.gstarcad.com/news/559/",
       "title": "【绘图指南】零件表公差标注太麻烦？浩辰CAD教你三步规范标注",
       "summary": "在机械、模具等制造行业的CAD绘图工作中，公差标注是确保零件精度、保障生产合规性的关键环节，直接关系到零件的装配效果与产品质量。当需要在浩辰CAD的表格内（如图纸明细栏、参数表、检验报告等）为数字标注...",
@@ -111,6 +112,51 @@
       "time": "",
       "url": "https://www.gstarcad.com/news/559/",
       "score": 75
+    },
+    {
+      "id": "shtml",
+      "title": "全椒县发展改革委关于发布全椒县2026年11月份非居民天然气销售价格的通告",
+      "summary": "全椒县发展改革委关于发布全椒县2026年11月份非居民天然气销售价格的通告,根据《滁州市发展改革委关于印发滁州市非居民天然气上下游价格联动机制实施方案的通知》（滁发改价格〔2023〕214号）有关规定，经研究，全椒县2026年11月非居民...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-12-08",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706701.shtml",
+      "score": 71
+    },
+    {
+      "id": "shtml",
+      "title": "山东省东营市发展和改革委员会发布中心城区调整非居民用管道天然气销售价格，自2026年12月5日起执行",
+      "summary": "山东省东营市发展和改革委员会发布中心城区调整非居民用管道天然气销售价格，自2026年12月5日起执行,近日，市发展改革委出台《关于调整中心城区非居民用管道天然气销售价格的通知》（东发改价格〔2026〕231号），调整中心城区非居民用管道天然气销售价格。根据《...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-12-08",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706702.shtml",
+      "score": 71
+    },
+    {
+      "id": "shtml",
+      "title": "进口LNG通关护航浙江迎峰度冬",
+      "summary": "进口LNG通关护航浙江迎峰度冬,12月2日，巴拿马籍“荣威”轮（MARVEL HERON）靠泊舟山港新奥液化天然气码头，装载进口液化天然气（LNG）6.4万吨。靠泊当日，杭州海关即启动能源保供通关保障机...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-12-08",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706696.shtml",
+      "score": 67
     },
     {
       "id": "2_5322",
@@ -128,6 +174,40 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5322.html",
       "score": 79
+    },
+    {
+      "id": "shtml",
+      "title": "国内唯二全包揽，液货系统再证实力：护航“海洋石油301”与“环球力量”加注船改造",
+      "summary": "国内唯二全包揽，液货系统再证实力：护航“海洋石油301”与“环球力量”加注船改造,近日，中集安瑞科旗下友奇环境顺利完成 “环球力量” 轮LNG加注功能改造的液货系统实施工作。至此，国内已落地的两艘LNG运输船改加注船项目 ——“海洋石油 301...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-12-07",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706690.shtml",
+      "score": 67
+    },
+    {
+      "id": "shtml",
+      "title": "三万米焊缝迎来“智能焊将”——寰球六建公司江苏LNG扩建储罐项目无轨智能焊接机器人投用",
+      "summary": "三万米焊缝迎来“智能焊将”——寰球六建公司江苏LNG扩建储罐项目无轨智能焊接机器人投用,近日，寰球六建公司江苏LNG扩建储罐项目施工现场，无轨智能焊接机器人正式投入拱顶板焊缝施焊作业。这位“智能焊将”的登场，标志着项目储罐焊接施工正式迈入智...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "oilgas",
+        "project",
+        "ai",
+        "tech"
+      ],
+      "publishedAt": "2026-12-07",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706691.shtml",
+      "score": 67
     },
     {
       "id": "https://www.gstarcad.com/news/557/",
@@ -160,6 +240,22 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5318.html",
       "score": 75
+    },
+    {
+      "id": "shtml",
+      "title": "CPECC西南分公司设计的大同液化调峰储备集散中心二期LNG储罐投产",
+      "summary": "CPECC西南分公司设计的大同液化调峰储备集散中心二期LNG储罐投产,近日，由CPECC西南分公司设计的大同液化调峰储备集散中心二期项目LNG储罐顺利完成干燥预冷并建立初始液位，目前储罐液位已达25%，平稳转入低温运行工况，标志着...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-12-01",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706619.shtml",
+      "score": 71
     },
     {
       "id": "2_5316",
@@ -296,6 +392,22 @@
       "score": 72
     },
     {
+      "id": "shtml",
+      "title": "印度石油天然气公司控制安得拉邦一口油井的天然气泄漏事故，无人伤亡",
+      "summary": "印度石油天然气公司控制安得拉邦一口油井的天然气泄漏事故，无人伤亡,11月17日，印度石油天然气公司（ONGC）表示，安得拉邦南部科纳西马地区一口油井凌晨5点左右发生天然气泄漏事故，该公司于下午3点左右将天然气泄漏控制住，整个事...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "safety"
+      ],
+      "publishedAt": "2026-11-17",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706329.shtml",
+      "score": 66
+    },
+    {
       "id": "3006392",
       "title": "国家管网集团全面打响保供攻坚战",
       "summary": "11月15日，我国北方全面进入供暖季，今冬明春天然气保供转入实战攻坚。为迎战冬供，国家管网集团落实“冬夏一体化”保供机制，超前谋划部署，多措并举为保供冲峰蓄能备战。天然气“全国一张...",
@@ -309,6 +421,22 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3006392.html",
       "score": 76
+    },
+    {
+      "id": "shtml",
+      "title": "西南油气田天府气田致密气日产气量突破1600万立方米",
+      "summary": "西南油气田天府气田致密气日产气量突破1600万立方米,11月2日，西南油气田公司天府气田致密气日产气量突破1600万立方米，创历史新高，为冬季保供提供了坚实保障。今年以来，公司坚持“1343”致密气快速增储上产工作...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "tech"
+      ],
+      "publishedAt": "2026-11-11",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706248.shtml",
+      "score": 66
     },
     {
       "id": "2_5302",
@@ -393,6 +521,36 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5300.html",
       "score": 70
+    },
+    {
+      "id": "shtml",
+      "title": "新加坡第二座液化天然气设施启动实施",
+      "summary": "新加坡第二座液化天然气设施启动实施,《海峡时报》10月21日报道，新加坡液化天然气公司（SLNG）在新加坡国际能源周期间宣布，与三井物产轮船、裕廊港及工程企业Wood签署协议，第二座液化天然气设施进...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-11-05",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706145.shtml",
+      "score": 62
+    },
+    {
+      "id": "shtml",
+      "title": "五河县非居民管道天然气2026年11月份价格",
+      "summary": "五河县非居民管道天然气2026年11月份价格,根据《关于核定非居民天然气价格的通知》（五发改〔2022〕57号）有关规定，2026年11月份非居民管道天然气终端销售价格执行4.45元/立方米。...,国际燃气网",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-11-05",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3706157.shtml",
+      "score": 62
     },
     {
       "id": "2_5298",
@@ -511,7 +669,7 @@
     {
       "id": "2_5280",
       "title": "第九届国际GIS研修班在海口举办",
-      "summary": "10月21日-22日，第九届国际GIS研修班在海口希尔顿酒店举办。作为GISTC International 2026的重要组成部分，研修班将人工智能、三维GIS、自动化建模与地理空间智能体等前沿技术融入培训内容，吸引多个国家的学员到场参加。开幕式上，中国测绘学会理事长宋超智致辞。他表示，全球各地地理信息应用场景丰富、需求多元。本次研修班搭建了国际交流平台，助力中外技术互通、经验共享、生态共建，推动空间智能技术服务全球可持续发展。聚焦核心技术，从基础操作到智能应用两天的课程以...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -526,7 +684,7 @@
     {
       "id": "2_5281",
       "title": "GISDC 2026在线启幕，正式进入“空间智能软件开发进阶时间”",
-      "summary": "10月21日，以“空间智能 数智共生”为主题的2026空间智能软件开发者大会（GISDC 2026）在线启幕。大会秉持“为开发者而生(Developers for Developers)”的理念，共同探讨AI时代下GIS开发的新范式。大会首日主题报告议程涵盖七个报告，分享了超图在智能体原生GIS、三维GIS、遥感GIS一体化等领域的新突破。首日精彩看点，开启GIS开发新范式面对人工智能与GIS的深度融合，空间智能软件技术正经历从“空间数字化”向“空间数智化”的跨越。大会首日主题报告，超...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -540,9 +698,24 @@
       "score": 70
     },
     {
+      "id": "shtml",
+      "title": "毛里塔尼亚第三季度液化天然气出口增长16%",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-10-21",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705843.shtml",
+      "score": 62
+    },
+    {
       "id": "2_5283",
       "title": "金句来了！地信产业大会：解锁地理空间AI与“一张图”数智新路径",
-      "summary": "10月16日，2026中国地理信息产业大会“地理空间AI赋能‘一张图’与行业信息化”分论坛召开。论坛由自然资源部信息中心原主任、研究员蒋文彪主持，中国地理信息产业协会会长李维森致辞。来自测绘地理信息、自然资源信息化、政务大数据领域的8位专家齐聚现场，围绕地理信息智能化发展趋势、空间智能软件前沿进展、国土“一张图”AI创新及各地数智化落地案例开展深度研讨，分享前沿成果与实践经验。地理空间AI与空间智能体的融入，正推动“一张图”向动态推演、智能决策全面跨越，为行业信息化转型注入了新活力。然而赋能落地...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -574,7 +747,7 @@
     {
       "id": "2_5285",
       "title": "空间智能体赋能数字农林 | 超图软件联合小草数字发布农林行业解决方案",
-      "summary": "近日，超图软件联合内蒙古小草数字农业生态股份有限公司，正式推出空间智能体赋能农林行业联合解决方案，依托空间智能软件技术破解农林生态数字化转型痛点，助力农业、林草、生态草业迈向时空感知、智能决策新阶段。当前，人工智能与地理信息产业深度融合，空间智能体已成为行业应用重点方向。2026年网信办等部门出台国内首个智能体国家级政策，明确将种植养殖、生态治理列为重点落地场景；林草、农业领域的“十五五”规划，也将数字化、智能化确立为行业发展主线。但农林领域长期面临资源底数不清、野外人工巡检效率低下、多源数据孤...",
+      "summary": "",
       "source": "超图软件",
       "category": "政策与标准",
       "categoryKey": "policy",
@@ -592,7 +765,7 @@
     {
       "id": "3006127",
       "title": "揭阳—大安管线实现首输汽油",
-      "summary": "10月3日11时17分，随着5000吨92号汽油在惠州中油大安油库顺利完成下载，国家管网集团华南公司珠三角成品油管道揭阳至大安段首次汽油管输作业圆满完成。该批次汽油于9月29日19时30分从中国石油广东石化首站正式入网输送。这标志着该管线在稳定输送柴油的基础上，正式打通汽油管输全流程，粤东地区成品油多品类管网调运能力实现重要突破，有效释放管道输运潜能，为粤港澳大湾区、粤东地区成品油保供稳供再添坚实保障。珠三角成品油管道揭阳—大安段是广东省“十四五”重点能源配套项目，管线起自中石油广东石化首站，途经华南公司惠来输油站，沿线分布多座线路阀室，终抵华南公司惠州大安站，管线全长241.9公里，设计压力...",
+      "summary": "",
       "source": "国家管网集团·企业动态",
       "category": "油气与管道",
       "categoryKey": "oilgas",
@@ -607,7 +780,7 @@
     {
       "id": "2_5274",
       "title": "超图软件与湖南时空信息数据有限公司签署战略合作协议",
-      "summary": "9月19日，第五届北斗规模应用国际峰会在湖南株洲落幕。峰会期间举办“时空数据流通服务中心揭牌仪式”，超图软件与湖南时空信息数据有限公司签署战略合作协议，参与湖南时空数据交易流通与综合应用平台建设。湖南省是全国数据要素市场化配置改革试点省份，正全力推进湖南时空信息数据交易中心建设。湖南时空信息数据有限公司作为湖南省时空数据流通服务的核心载体和时空数据规模化应用的孵化平台，围绕时空数据运营和流通开展时空数据增值服务，推进全省乃至全国时空数据规模化应用。此次签约，双方本着资源互补、共建共赢、...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -637,6 +810,36 @@
       "score": 76
     },
     {
+      "id": "shtml",
+      "title": "欧盟面临与亚洲冬季天然气供应争夺战，天然气库存降至2011年以来的最低水平",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-28",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705512.shtml",
+      "score": 62
+    },
+    {
+      "id": "shtml",
+      "title": "欧洲高昂的天然气价格迫使发电企业重新转向煤炭发电",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-25",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705509.shtml",
+      "score": 62
+    },
+    {
       "id": "3006071",
       "title": "国家管网集团海南环岛管网累计输气超350亿立方米",
       "summary": "9月23日，国家管网集团海南环岛管网累计输送清洁天然气超350亿立方米，折合替代标煤约4660万吨，相当于减少粉尘排放约2540万吨，二氧化碳排放约5120万吨，为海南自贸港高质量...",
@@ -652,9 +855,24 @@
       "score": 72
     },
     {
+      "id": "shtml",
+      "title": "2026年前7个月，阿塞拜疆向土耳其出口了价值近15亿美元的天然气",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-24",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705494.shtml",
+      "score": 62
+    },
+    {
       "id": "2_5270",
       "title": "第三届GIS教育大会暨高校院长（系主任）联席会议在南京师范大学举办",
-      "summary": "9月19日-20日，第三届GIS教育大会暨高校院长（系主任）联席会议在南京师范大学举办。大会以“地理空间智能引领GIS教育转型”为主题，由自然资源部地理信息系统技术创新中心、教育部高等学校地理科学类专业教学指导委员会、南京师范大学联合主办，来自全国百余所高校的院长、系主任、教学名师、骨干教师与产业代表齐聚金陵，共商智能化浪潮下GIS人才培养改革路径。开幕式由南京师范大学地理科学学院党委书记、教授黄昌春主持。南京师范大学党委常委、副校长陈庆荣，教育部高等学校地理科学类专业教学指导委员会主...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -669,7 +887,7 @@
     {
       "id": "2_5272",
       "title": "以AI激活GIS生产力，2026空间智能软件开发者大会10月启幕",
-      "summary": "当大模型的理解、推理与生成能力持续进阶，GIS的进化路径愈发清晰：从被动响应的“工具”，到主动思考的“智能体”。用户只需描述需求，软件就能完成意图理解、方案规划、工具调用与跨场景协同的全流程。这一跃迁，让空间智能正式进入智能体驱动的新阶段。2026空间智能软件开发者大会（2026 Geospatial Intelligence Software Developer Conference，简称“GISDC 2026”）将于10月21日-30日以线上形式举办。作为Su...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -686,7 +904,7 @@
     {
       "id": "2_5273",
       "title": "地理空间AI创新行业应用，超图在太原带来新方案",
-      "summary": "9月23日，由中国测绘学会主办的2026中国测绘地理信息科学技术年会在山西太原开幕。会议以“数智筑基 空间赋能 绘就新程”为主题，传递测绘数智化转型趋势，探讨AI落地测绘领域的新方案、新实践。超图参与大会的多个环节，聚焦测绘数智化转型、地理空间AI、“一张图”建设等热点，展现了空间智能软件技术创新与多元应用。地理空间AI驱动测绘数智化转型，超图方案获关注9月22日，第十三届中国测绘地理信息技术装备博览会先行开展，集中展示测绘地理信息领域最新技术、装备，以及跨界融合产生的新技术和新应用，...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -700,6 +918,22 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5273.html",
       "score": 70
+    },
+    {
+      "id": "shtml",
+      "title": "中石油煤层气有限责任公司临汾大吉煤层气田大吉56区块产能建设项目（三期）",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-09-22",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705427.shtml",
+      "score": 62
     },
     {
       "id": "3006052",
@@ -751,6 +985,21 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3006032.html",
       "score": 76
+    },
+    {
+      "id": "shtml",
+      "title": "中国石化西南油气公司今年以来产气超70亿方",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-16",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3705305.shtml",
+      "score": 62
     },
     {
       "id": "3006021",
@@ -1094,6 +1343,39 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3005579.html",
       "score": 72
+    },
+    {
+      "id": "shtml",
+      "title": "西南油气田足213井区三维地震采集项目一级品率刷新渝西复杂构造区纪录",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project",
+        "safety"
+      ],
+      "publishedAt": "2026-07-09",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3704003.shtml",
+      "score": 62
+    },
+    {
+      "id": "shtml",
+      "title": "国内首次！西南油气田公司Z222井实现QZS组⑦小层页岩气高产突破",
+      "summary": "",
+      "source": "国际燃气网",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "tech"
+      ],
+      "publishedAt": "2026-07-07",
+      "time": "",
+      "url": "https://gas.in-en.com/html/gas-3703952.shtml",
+      "score": 70
     },
     {
       "id": "3005506",

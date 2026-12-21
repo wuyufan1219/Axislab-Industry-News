@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="72" viewBox="0 0 384 72" role="img" aria-label="Axislab 轴枢 横版标志">
+  <!-- 横版组合：图标 + 中文名“轴枢” + 英文名 AXISLAB；用于浅色背景。 -->
+  <rect x="12" y="12" width="48" height="48" rx="12" fill="#176B75"/>
+  <path d="M36 20v32M20 36h32" stroke="#F4FBFC" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="36" cy="36" r="10" fill="#176B75" stroke="#F4FBFC" stroke-width="2"/>
+  <circle cx="36" cy="36" r="3.2" fill="#F4FBFC"/>
+  <text x="76" y="40" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif" font-size="30" font-weight="700" fill="#1F2A30">轴枢</text>
+  <text x="78" y="58" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" letter-spacing="3.4" fill="#176B75">AXISLAB</text>
+</svg>

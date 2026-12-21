@@ -44,14 +44,26 @@ const DOMESTIC_VENDORS = new Set([
   'Xiaomi',
 ])
 
-const NAV = [
-  { id: 'selected', label: '精选', icon: 'star' },
-  { id: 'all', label: '全部动态', icon: 'list' },
-  { id: 'hot', label: '热点榜', icon: 'flame' },
-  { id: 'daily', label: '行业日报', icon: 'calendar' },
-  { id: 'models', label: '模型榜', icon: 'chart' },
-  { id: 'reset', label: '重置监控', icon: 'refresh' },
+/** 侧栏导航分组：内容（精选/全部动态/热点榜/行业日报）与模型（模型榜/重置监控）。 */
+const NAV_GROUPS = [
+  {
+    label: '内容',
+    items: [
+      { id: 'selected', label: '精选', icon: 'star' },
+      { id: 'all', label: '全部动态', icon: 'list' },
+      { id: 'hot', label: '热点榜', icon: 'flame' },
+      { id: 'daily', label: '行业日报', icon: 'calendar' },
+    ],
+  },
+  {
+    label: '模型',
+    items: [
+      { id: 'models', label: '模型榜', icon: 'chart' },
+      { id: 'reset', label: '重置监控', icon: 'refresh' },
+    ],
+  },
 ]
+const NAV = NAV_GROUPS.flatMap((group) => group.items)
 
 /** 全部动态与精选视图顶部的领域筛选标签。 */
 const TABS = [
@@ -181,20 +193,22 @@ function groupByDay(items) {
   return [...groups.entries()]
 }
 
-/** 单条时间线条目的 HTML：左侧时刻与圆点，右侧内容卡片。 */
+/** 单条时间线条目的 HTML：左侧时刻与圆点，右侧内容卡片；来源前加首字徽章，重要度做成描边小徽标。 */
 function entryHtml(item) {
   const combo = comboLabel(item)
   const picked = item.score >= SELECTED_FLOOR ? '<span class="tag tag-picked">精选</span>' : ''
   const comboTag = combo ? `<span class="tag tag-combo">${escapeHtml(combo)}</span>` : ''
   const summary = item.summary ? `<p class="entry-summary">${escapeHtml(item.summary)}</p>` : ''
+  const avatar = `<span class="source-avatar" aria-hidden="true">${escapeHtml((item.source || '来').trim().slice(0, 1))}</span>`
+  const scoreHigh = item.score >= 80 ? ' high' : ''
   return (
     '<li><article class="entry">' +
     `<div class="entry-rail"><time class="entry-time" datetime="${escapeHtml(item.publishedAt)}">${escapeHtml(item.time || '')}</time></div>` +
     '<span class="entry-marker" aria-hidden="true"></span>' +
     '<div class="entry-card">' +
     '<div class="entry-top">' +
-    `<span class="entry-source">${escapeHtml(item.source)}</span>${picked}` +
-    `<span class="entry-score">重要度 ${escapeHtml(item.score)}</span>` +
+    `${avatar}<span class="entry-source">${escapeHtml(item.source)}</span>${picked}` +
+    `<span class="entry-score${scoreHigh}"><span>重要度</span><b>${escapeHtml(item.score)}</b></span>` +
     '</div>' +
     `<h3 class="entry-title"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>` +
     summary +
@@ -231,16 +245,22 @@ function tabsHtml(active) {
   ).join('')
 }
 
-/** 渲染侧栏导航与当前激活项。 */
+/** 渲染侧栏导航（含分组小标题）与当前激活项。 */
 function renderNav(active) {
   const nav = document.getElementById('side-nav')
-  nav.innerHTML = NAV.map((entry) => {
-    const current = entry.id === active
-    return (
-      `<a class="nav-item${current ? ' active' : ''}" href="#/${entry.id}"${current ? ' aria-current="page"' : ''}>` +
-      `${icon(entry.icon)}<span>${escapeHtml(entry.label)}</span></a>`
-    )
-  }).join('')
+  nav.innerHTML = NAV_GROUPS.map(
+    (group) =>
+      `<div class="nav-group-label">${escapeHtml(group.label)}</div>` +
+      group.items
+        .map((entry) => {
+          const current = entry.id === active
+          return (
+            `<a class="nav-item${current ? ' active' : ''}" href="#/${entry.id}"${current ? ' aria-current="page"' : ''}>` +
+            `${icon(entry.icon)}<span>${escapeHtml(entry.label)}</span></a>`
+          )
+        })
+        .join(''),
+  ).join('')
 }
 
 /** 精选 / 全部动态视图共用的头部（标题 + 领域标签 + 搜索框）。 */
@@ -268,7 +288,7 @@ function hotPanelHtml() {
         '<li class="hot-row">' +
         `<span class="hot-rank" aria-hidden="true">${index + 1}</span>` +
         `<a class="hot-row-title" href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a>` +
-        `<span class="hot-row-meta">${escapeHtml(item.category)}  ${escapeHtml(item.source)}</span>` +
+        `<span class="hot-row-meta"><span>${escapeHtml(item.category)}</span><span>${escapeHtml(item.source)}</span></span>` +
         `<span class="hot-row-score">重要度 ${escapeHtml(item.score)}</span>` +
         '</li>',
     )
@@ -422,7 +442,10 @@ function renderDailyView(root) {
       '<div class="page-head"><h1 class="page-title">行业日报</h1></div><p class="empty">暂无信息。</p>'
     return
   }
-  if (!periods.some((entry) => entry.key === state.dailyKey)) state.dailyKey = periods[0].key
+  // 默认选中最近一个信息量足够的周期（至少 3 条），避免落在只有一条的日期上让版面显得空。
+  if (!periods.some((entry) => entry.key === state.dailyKey)) {
+    state.dailyKey = (periods.find((entry) => entry.items.length >= 3) ?? periods[0]).key
+  }
   const current = periods.find((entry) => entry.key === state.dailyKey) ?? periods[0]
   const periodWord = period === 'day' ? '行业日报' : period === 'week' ? '行业周报' : '行业月报'
   const items = current.items
@@ -468,14 +491,14 @@ function renderDailyView(root) {
   root.innerHTML =
     '<div class="daily-layout">' +
     '<aside class="daily-side" aria-label="往期列表">' +
-    `<div class="daily-tabs" role="tablist">${tabs}</div>` +
+    `<div class="tabs daily-tabs" role="tablist">${tabs}</div>` +
     '<div class="daily-side-title">往期</div>' +
     `<div class="period-list">${periodList}</div>` +
     '</aside>' +
     '<article class="daily-sheet">' +
     '<header class="sheet-head">' +
     `<div class="sheet-topline"><span>${escapeHtml(current.label)}</span><span>行业情报 每日要闻</span><span>按${period === 'day' ? '日' : period === 'week' ? '周' : '月'}汇编</span></div>` +
-    `<div class="sheet-masthead"><h1>${escapeHtml(periodWord)}</h1><p>管道观察 行业情报</p></div>` +
+    `<div class="sheet-masthead"><h1>${escapeHtml(periodWord)}</h1><p>轴枢 Axislab 行业情报</p></div>` +
     `<p class="sheet-range">收录范围：${escapeHtml(current.label)}</p>` +
     '</header>' +
     '<dl class="sheet-stats">' +
@@ -517,8 +540,9 @@ function modelsBodyHtml() {
       (item) =>
         '<tr>' +
         `<td class="num">${String(item.rank).padStart(2, '0')}</td>` +
-        `<td class="model-cell"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>` +
-        `<small>${escapeHtml(item.vendor)}${item.openSource ? ' · 开源权重' : ''}</small></td>` +
+        `<td class="model-cell"><div class="model-head"><span class="model-badge" aria-hidden="true">${escapeHtml((item.vendor || '?').trim().slice(0, 1))}</span>` +
+        `<span class="model-name"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>` +
+        `<small>${escapeHtml(item.vendor)}${item.openSource ? ' · 开源权重' : ''}</small></span></div></td>` +
         `<td class="num">${escapeHtml(item.releaseDate || '—')}</td>` +
         `<td class="coverage-cell"><span>${escapeHtml(item.evalCount || '—')}</span><small>${escapeHtml(item.coverage)}</small></td>` +
         `<td class="num">${escapeHtml(item.cachePrice || '—')}</td>` +

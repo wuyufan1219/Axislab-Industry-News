@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Axislab 轴枢 图标 深色">
+  <!-- 深色背景版本：品牌青替代深青，符号改用深色。 -->
+  <rect width="48" height="48" rx="12" fill="#12CCD8"/>
+  <path d="M24 8v32M8 24h32" stroke="#052427" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="10" fill="#12CCD8" stroke="#052427" stroke-width="2"/>
+  <circle cx="24" cy="24" r="3.2" fill="#052427"/>
+</svg>
