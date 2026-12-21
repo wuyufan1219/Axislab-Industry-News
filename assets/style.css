@@ -145,20 +145,7 @@ button:disabled {
 }
 
 /* 跳转正文链接：静止时完整移出视口上方（含内边距高度），仅在键盘聚焦时露出，避免顶部露出色条。 */
-.skip-link {
-  position: absolute;
-  left: var(--space-4);
-  top: calc(var(--space-8) * -4);
-  padding: var(--space-2) var(--space-3);
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--radius-sm);
-  z-index: 100;
-}
-
-.skip-link:focus {
-  top: var(--space-2);
-}
+/* 跳过正文链接已按用户要求移除；保留主内容区 #main 作为跳转锚点。 */
 
 .icon {
   flex: none;
