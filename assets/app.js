@@ -29,6 +29,25 @@ const SELECTED_FLOOR = 75
 const HOT_LIMIT = 20
 /** 行业日报各周期汇总最多展示的看点条数（不含头条）。 */
 const DAILY_POINTS = 8
+/** 厂商名到本地 Logo 文件名的映射；未收录的厂商回退为厂商首字徽章。 */
+const VENDOR_LOGOS = {
+  OpenAI: 'openai',
+  Anthropic: 'anthropic',
+  Google: 'google',
+  Meta: 'meta',
+  Alibaba: 'qianwen',
+  DeepSeek: 'deepseek',
+  'Z.ai': 'z-ai',
+  'Moonshot AI': 'moonshot',
+  xAI: 'xai',
+  Tencent: 'tencent',
+  StepFun: 'stepfun',
+  'Mistral AI': 'mistral',
+  Xiaomi: 'xiaomi-mimo',
+  MiniMax: 'minimax',
+  Baidu: 'ernie',
+}
+
 /** 模型榜国产厂商判断用名单（按厂商名匹配）。 */
 const DOMESTIC_VENDORS = new Set([
   'DeepSeek',
@@ -535,12 +554,20 @@ function modelsBodyHtml() {
     if (!keyword) return true
     return `${item.name} ${item.vendor}`.toLowerCase().includes(keyword)
   })
+  /** 厂商 Logo 徽标：命中映射时显示本地 SVG，否则回退为厂商首字。 */
+  const logoBadge = (vendor) => {
+    const slug = VENDOR_LOGOS[vendor]
+    if (slug) {
+      return `<span class="model-badge" aria-hidden="true"><img src="./assets/logos/${slug}.svg" alt="" width="20" height="20" /></span>`
+    }
+    return `<span class="model-badge" aria-hidden="true">${escapeHtml((vendor || '?').trim().slice(0, 1))}</span>`
+  }
   const body = rows
     .map(
       (item) =>
         '<tr>' +
         `<td class="num">${String(item.rank).padStart(2, '0')}</td>` +
-        `<td class="model-cell"><div class="model-head"><span class="model-badge" aria-hidden="true">${escapeHtml((item.vendor || '?').trim().slice(0, 1))}</span>` +
+        `<td class="model-cell"><div class="model-head">${logoBadge(item.vendor)}` +
         `<span class="model-name"><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>` +
         `<small>${escapeHtml(item.vendor)}${item.openSource ? ' · 开源权重' : ''}</small></span></div></td>` +
         `<td class="num">${escapeHtml(item.releaseDate || '—')}</td>` +
@@ -609,33 +636,52 @@ function renderModelsView(root) {
     `<div id="models-body">${modelsBodyHtml()}</div>`
 }
 
-/** 生成重置日历 HTML：以最近有记录的月份为基准，标出有重置/发卡记录的日期并链接到 AIHOT 历史页。 */
+/** 取北京时间（Asia/Shanghai）的日期字符串 yyyy-MM-dd，供日历标记“今天”。 */
+function todayInShanghai() {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
+/** 生成重置日历 HTML：以最近有记录的月份为基准，标出有重置/发卡记录的日期并链接到 AIHOT 历史页；今天加高亮圈。 */
 function calendarHtml(reset) {
   const dates = reset.calendarDates ?? []
   if (!dates.length) return '<p class="empty">暂无日历数据。</p>'
   const latest = dates[0]
   const [year, month] = latest.split('-').map(Number)
   const marked = new Set(dates)
+  const today = todayInShanghai()
+  const todayMonth = today.slice(0, 7)
+  const thisMonth = `${year}-${String(month).padStart(2, '0')}`
   const first = new Date(Date.UTC(year, month - 1, 1))
   const total = new Date(Date.UTC(year, month, 0)).getUTCDate()
   const offset = (first.getUTCDay() + 6) % 7
   const cells = []
   for (let i = 0; i < offset; i += 1) cells.push('<span class="cal-day cal-empty" aria-hidden="true"></span>')
   for (let day = 1; day <= total; day += 1) {
-    const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    const iso = `${thisMonth}-${String(day).padStart(2, '0')}`
+    const isToday = iso === today
+    const todayClass = isToday ? ' cal-today' : ''
     if (marked.has(iso)) {
       cells.push(
-        `<a class="cal-day cal-marked" href="https://aihot.news/codex-reset/history/${iso}" target="_blank" rel="noopener" aria-label="${iso} 有重置记录">${day}</a>`,
+        `<a class="cal-day cal-marked${todayClass}" href="https://aihot.news/codex-reset/history/${iso}" target="_blank" rel="noopener" aria-label="${iso}${isToday ? ' 今天' : ''} 有重置记录"${isToday ? ' aria-current="date"' : ''}>${day}</a>`,
       )
     } else {
-      cells.push(`<span class="cal-day">${day}</span>`)
+      cells.push(
+        `<span class="cal-day${todayClass}"${isToday ? ` aria-label="${iso} 今天" aria-current="date"` : ''}>${day}</span>`,
+      )
     }
   }
   const weekdays = ['一', '二', '三', '四', '五', '六', '日']
     .map((name) => `<span class="cal-weekday">${name}</span>`)
     .join('')
+  const monthCount = dates.filter((date) => date.startsWith(thisMonth)).length
+  const todayNote = todayMonth === thisMonth ? `<span>今天 ${Number(today.slice(5, 7))}月${Number(today.slice(8, 10))}日</span>` : ''
   return (
-    `<div class="calendar"><div class="calendar-head"><h3>${year} 年 ${month} 月</h3><span>本月有记录 ${dates.filter((date) => date.startsWith(`${year}-${String(month).padStart(2, '0')}`)).length} 天</span></div>` +
+    `<div class="calendar"><div class="calendar-head"><h3>${year} 年 ${month} 月</h3><span class="calendar-meta"><span>本月有记录 ${monthCount} 天</span>${todayNote}</span></div>` +
     `<div class="cal-grid">${weekdays}${cells.join('')}</div></div>`
   )
 }
