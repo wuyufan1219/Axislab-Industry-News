@@ -64,17 +64,25 @@ function normalizeUrl(href, base) {
   }
 }
 
-/** 将各种日期写法归一为 yyyy-MM-dd；无法识别时返回 null。 */
-function normalizeDate(value) {
+/**
+ * 将各种日期写法归一为 { date: 'yyyy-MM-dd', time: 'HH:mm' }；无法识别时返回 null。
+ * 列表页只有日期时 time 为空字符串，不编造发布时间；带时刻的来源（RSS、datetime）按北京时间取时分。
+ */
+function normalizeDateTime(value) {
   const text = String(value ?? '').trim()
-  const direct = text.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/)
+  const direct = text.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/)
   if (direct) {
-    return `${direct[1]}-${String(direct[2]).padStart(2, '0')}-${String(direct[3]).padStart(2, '0')}`
+    const date = `${direct[1]}-${String(direct[2]).padStart(2, '0')}-${String(direct[3]).padStart(2, '0')}`
+    const time = direct[4] ? `${String(direct[4]).padStart(2, '0')}:${direct[5]}` : ''
+    return { date, time }
   }
-  const time = Date.parse(text)
-  if (Number.isNaN(time)) return null
-  // 统一按北京时间取日期，避免 UTC 与东八区跨日造成日期错位。
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(new Date(time))
+  const parsed = Date.parse(text)
+  if (Number.isNaN(parsed)) return null
+  // 统一按北京时间取日期与时分，避免 UTC 与东八区跨日造成错位。
+  const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', hour12: false })
+    .formatToParts(new Date(parsed))
+  const pick = (type) => parts.find((part) => part.type === type)?.value ?? ''
+  return { date: `${pick('year')}-${pick('month')}-${pick('day')}`, time: `${pick('hour')}:${pick('minute')}` }
 }
 
 /** 发起一次 GET；超时或非 2xx 直接抛出，由调用方决定跳过该信源。 */
@@ -106,10 +114,13 @@ function parsePipechina(html, source) {
     const href = chunk.match(/href="(\/front\/news\/\d+\.html)"/)?.[1]
     if (!date || !titleMatch || !href) continue
     const desc = chunk.match(/<div class="desc">([\s\S]*?)<\/div>/)?.[1] ?? ''
+    const stamp = normalizeDateTime(date)
+    if (!stamp) continue
     items.push({
       title: decodeEntities(titleMatch[1]).trim(),
       url: new URL(href, 'https://www.pipechina.com.cn').href,
-      publishedAt: normalizeDate(date),
+      publishedAt: stamp.date,
+      time: stamp.time,
       summary: stripTags(desc),
       source: source.name,
       sourceId: source.id,
@@ -133,13 +144,14 @@ function parseHtmlList(html, source) {
     const groups = match.groups ?? {}
     const href = groups.href?.trim()
     const title = decodeEntities(groups.title ?? '').trim()
-    const date = normalizeDate(groups.date ?? groups.datetime ?? '')
+    const stamp = normalizeDateTime(groups.date ?? groups.datetime ?? '')
     const url = href ? normalizeUrl(href, source.url) : null
-    if (!url || !title || !date) continue
+    if (!url || !title || !stamp) continue
     items.push({
       title,
       url,
-      publishedAt: date,
+      publishedAt: stamp.date,
+      time: stamp.time,
       summary: stripTags(groups.summary ?? ''),
       source: source.name,
       sourceId: source.id,
@@ -159,10 +171,10 @@ function parseRss(xml, source) {
     let summary = stripTags(block.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? '')
     // InfoQ 的 description 只有“点击查看原文”链接，不应作为摘要展示。
     if (/^点击查看原文[>»]?$/.test(summary)) summary = ''
-    const date = normalizeDate(pubDate)
+    const stamp = normalizeDateTime(pubDate)
     const url = link ? normalizeUrl(link, source.url) : null
-    if (!url || !title || !date) continue
-    items.push({ title, url, publishedAt: date, summary, source: source.name, sourceId: source.id })
+    if (!url || !title || !stamp) continue
+    items.push({ title, url, publishedAt: stamp.date, time: stamp.time, summary, source: source.name, sourceId: source.id })
   }
   return items
 }
@@ -201,19 +213,24 @@ async function collectSource(source, cfg) {
   return collected
 }
 
-/** 分类：按关键词命中数选最高者（strongKeywords 命中计 2 分），平手取配置顺序先者，全空落默认分类。 */
+/**
+ * 分类：按关键词命中数选最高者（strongKeywords 命中计 2 分），平手取配置顺序先者，全空落默认分类。
+ * 同时返回命中的全部领域 key（domains），供前端筛选「AI + GIS」「AI + CAD」这类组合条目。
+ */
 function classify(item, cfg) {
   const text = `${item.title} ${item.summary}`
   let best = { ...cfg.defaultCategory, hits: 0 }
+  const domains = []
   for (const category of cfg.categories) {
     const strong = new Set(category.strongKeywords ?? [])
     let hits = 0
     for (const keyword of category.keywords) {
       if (text.includes(keyword)) hits += strong.has(keyword) ? 2 : 1
     }
+    if (hits > 0) domains.push(category.key)
     if (hits > best.hits) best = { ...category, hits }
   }
-  return best
+  return { category: best, domains }
 }
 
 /** 过滤噪声与过期条目；excludePatterns 命中标题或摘要即丢弃，并要求命中全局相关性关键词。 */
@@ -282,8 +299,14 @@ async function main() {
   const items = []
   for (const item of byUrl.values()) {
     if (!keepItem(item, cfg, now)) continue
-    const category = classify(item, cfg)
+    const { category, domains } = classify(item, cfg)
     const source = sourceById.get(item.sourceId)
+    const text = `${item.title} ${item.summary}`
+    // AI 类内容只保留与 CAD、GIS、油气或具体行业组合的条目；纯 AI 资讯不入库。
+    const combined =
+      domains.some((key) => key === 'oilgas' || key === 'cad' || key === 'gis') ||
+      cfg.comboKeywords.some((keyword) => text.includes(keyword))
+    if ((source?.aiOnly || domains.includes('ai')) && !combined) continue
     items.push({
       id: item.url.match(/([a-zA-Z0-9_-]+?)(?:\.html?)?$/)?.[1] ?? item.url,
       title: item.title,
@@ -291,7 +314,9 @@ async function main() {
       source: item.source,
       category: category.name,
       categoryKey: category.key,
+      domains,
       publishedAt: item.publishedAt,
+      time: item.time ?? '',
       url: item.url,
       score: scoreItem(item, category, cfg, source, now),
     })

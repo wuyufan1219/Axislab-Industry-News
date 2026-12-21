@@ -1,0 +1,59 @@
+{
+  "source": {
+    "name": "AIHOT 重置监控",
+    "url": "https://aihot.news/codex-reset",
+    "markdown": "https://aihot.news/codex-reset.md"
+  },
+  "collectedAt": "2026-12-21T06:54:00.139Z",
+  "title": "Codex 额度重置（公告与到账核实）",
+  "checkedAt": "12-21 13:32",
+  "notice": "监控数据可能有延迟，结果不一定是最新的。",
+  "stats": {
+    "resets90d": "19 次",
+    "cards90d": "9 次",
+    "interval": "2.2 天",
+    "lastReset": "12月20日"
+  },
+  "pending": [
+    "目前没有新的待生效预告。"
+  ],
+  "records": [
+    {
+      "kind": "额度重置",
+      "title": "Codex 额度重置已完成",
+      "details": [
+        {
+          "label": "确认帖",
+          "value": "12-20 06:21（确认帖的时间，不是精确到账时间）",
+          "link": ""
+        },
+        {
+          "label": "适用范围",
+          "value": "未说明适用范围 · Codex",
+          "link": ""
+        },
+        {
+          "label": "Tibo 原帖（12-20 06",
+          "value": "21）：回到 100% 了。",
+          "link": "https://x.com/thsottiaux/status/2134413765903069224"
+        }
+      ]
+    },
+    {
+      "kind": "额度重置",
+      "title": "额度重置已核实部分账户到账",
+      "details": [
+        {
+          "label": "人工核实到账",
+          "value": "2026-12-15（已核实账户收到；不代表已有人发帖确认，也不代表所有账户都已到账）",
+          "link": ""
+        },
+        {
+          "label": "适用范围",
+          "value": "部分 Pro 账户已陆续到账，其他账户是否适用尚未确认",
+          "link": ""
+        }
+      ]
+    }
+  ]
+}

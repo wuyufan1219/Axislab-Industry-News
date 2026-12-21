@@ -21,16 +21,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Run collector
+      - name: Run news collector
         run: node scripts/collect.mjs
+      - name: Collect AIHOT leaderboard and reset monitor
+        run: node scripts/collect-aihot.mjs
       - name: Commit changes
         run: |
-          if git diff --quiet -- data/news.json; then
+          if git diff --quiet -- data/news.json data/models.json data/reset.json; then
             echo "no changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news.json
-          git commit -m "数据：定时采集行业新闻"
+          git add data/news.json data/models.json data/reset.json
+          git commit -m "数据：定时采集行业新闻与AIHOT榜单"
           git push

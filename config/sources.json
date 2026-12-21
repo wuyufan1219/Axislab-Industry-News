@@ -69,6 +69,22 @@
       "itemPattern": "href=\"(?<href>https://www\\.zwsoft\\.cn/news/16-\\d+\\.html)\"[^>]*>\\s*<p class=\"size18 news-title\">(?<title>[^<]+)</p>\\s*<p class=\"size14 news-des\">(?<summary>[^<]*)</p>\\s*<span class=\"list-date\">(?<date>[^<]+)</span>"
     },
     {
+      "id": "zwsoft-insight",
+      "name": "中望软件·行业洞见",
+      "kind": "html_list",
+      "url": "https://www.zwsoft.cn/news/293",
+      "official": true,
+      "itemPattern": "href=\"(?<href>https://www\\.zwsoft\\.cn/news/293-\\d+\\.html)\"[^>]*>\\s*<p class=\"size18 news-title\">(?<title>[^<]+)</p>\\s*<p class=\"size14 news-des\">(?<summary>[^<]*)</p>\\s*<span class=\"list-date\">(?<date>[^<]+)</span>"
+    },
+    {
+      "id": "gstarcad-news",
+      "name": "浩辰CAD",
+      "kind": "html_list",
+      "url": "https://www.gstarcad.com/news/",
+      "official": true,
+      "itemPattern": "href=\"(?<href>https://www\\.gstarcad\\.com/news/\\d+/)\"[\\s\\S]{0,600}?title=\"(?<title>[^\"]+)\"[\\s\\S]{0,300}?news-icon-date\"><i[^>]*></i>(?<date>[^<]+)</span>[\\s\\S]{0,500}?digest\">\\s*(?<summary>[\\s\\S]*?)</p>"
+    },
+    {
       "id": "3snews",
       "name": "泰伯网",
       "kind": "html_list",
@@ -79,14 +95,22 @@
       "id": "qbitai",
       "name": "量子位",
       "kind": "rss",
-      "url": "https://www.qbitai.com/feed"
+      "url": "https://www.qbitai.com/feed",
+      "aiOnly": true
     },
     {
       "id": "infoq",
       "name": "InfoQ",
       "kind": "rss",
-      "url": "https://www.infoq.cn/feed"
+      "url": "https://www.infoq.cn/feed",
+      "aiOnly": true
     }
+  ],
+  "comboKeywords": [
+    "CAD", "GIS", "地理信息", "地理空间", "遥感", "测绘", "北斗", "卫星", "地图", "点云", "三维", "实景",
+    "工业软件", "工业", "制造", "工厂", "能源", "油气", "石油", "天然气", "管道", "管网", "电力", "建筑", "BIM",
+    "数字孪生", "矿山", "国土", "国土空间", "规划", "交通", "水利", "气象", "海洋", "无人机", "巡检", "地籍", "不动产",
+    "图纸", "机电", "机械"
   ],
   "relevanceKeywords": [
     "管道", "管网", "输气", "输油", "天然气", "LNG", "液化天然气", "储气", "油气", "燃气", "气田", "气源",
@@ -110,7 +134,7 @@
     {
       "key": "oilgas",
       "name": "油气与管道",
-      "keywords": ["油气", "石油", "天然气", "LNG", "液化天然气", "储气", "燃气", "气田", "气源", "接收站", "炼化", "原油", "成品油", "汽油", "柴油", "油田", "输气", "输油", "长输管道", "管道燃气", "国家管网", "油气管网", "管道储运"],
+      "keywords": ["油气", "石油", "天然气", "LNG", "液化天然气", "储气", "燃气", "气田", "气源", "接收站", "炼化", "原油", "成品油", "汽油", "柴油", "油田", "输气", "输油", "长输管道", "管道燃气", "国家管网", "油气管网", "管道储运", "管网"],
       "baseScore": 12
     },
     {
@@ -134,15 +158,15 @@
     {
       "key": "cad",
       "name": "CAD 与设计",
-      "keywords": ["CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "建模", "图纸", "设计软件", "仿真", "CAE", "SolidWorks", "中望", "浩辰", "AutoCAD", "Revit", "参数化", "数字样机", "3D设计"],
+      "keywords": ["CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "建模", "图纸", "设计软件", "仿真", "CAE", "SolidWorks", "中望", "浩辰", "AutoCAD", "Revit", "参数化", "数字样机", "3D设计", "工业设计", "出图", "曲面"],
       "strongKeywords": ["CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "中望", "浩辰", "AutoCAD", "SolidWorks"],
       "baseScore": 10
     },
     {
       "key": "gis",
       "name": "GIS 与空间信息",
-      "keywords": ["GIS", "地理信息", "遥感", "卫星", "北斗", "测绘", "地图", "空间数据", "时空", "实景三维", "点云", "InSAR", "导航", "空天", "航天", "空间智能"],
-      "strongKeywords": ["GIS", "地理信息", "遥感", "北斗", "测绘", "时空", "实景三维"],
+      "keywords": ["GIS", "地理信息", "遥感", "卫星", "北斗", "测绘", "地图", "空间数据", "时空", "实景三维", "点云", "InSAR", "导航", "空天", "航天", "空间智能", "地理空间", "地籍", "不动产", "三维可视化", "一张图", "国土空间", "空间治理"],
+      "strongKeywords": ["GIS", "地理信息", "遥感", "北斗", "测绘", "时空", "实景三维", "地理空间", "国土空间"],
       "baseScore": 10
     },
     {
