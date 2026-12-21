@@ -190,9 +190,14 @@ function comboLabel(item) {
   return ''
 }
 
-/** 判断条目是否命中某个领域标签：主分类或 domains 任一命中即可。 */
+/**
+ * 判断条目是否命中某个领域标签。
+ * 油气/CAD/GIS/AI 四个主题标签允许按 domains 交叉命中（让 AI + GIS 等组合同时出现在两个标签下）；
+ * 科技/政策/安全 只按主分类匹配，避免正文里出现“规范”“安全”等词就被拉进对应标签。
+ */
 function matchesTab(item, tabKey) {
   if (tabKey === 'all') return true
+  if (tabKey === 'tech' || tabKey === 'policy' || tabKey === 'safety') return item.categoryKey === tabKey
   return item.categoryKey === tabKey || (item.domains ?? []).includes(tabKey)
 }
 
@@ -790,6 +795,8 @@ function render() {
   if (changed) {
     state.keyword = ''
     state.modelKeyword = ''
+    // 切换到新视图时把领域标签重置为“全部”，避免从“全部动态/CAD”跳到“精选”后仍被旧标签过滤成空列表。
+    state.tab = route.name === 'all' && TABS.some((tab) => tab.key === route.sub) ? route.sub : 'all'
   }
   if (route.name === 'all') state.tab = TABS.some((tab) => tab.key === route.sub) ? route.sub : 'all'
   state.route = route.name

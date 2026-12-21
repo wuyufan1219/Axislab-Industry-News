@@ -225,6 +225,10 @@ async function collectSource(source, cfg) {
  * 分类：按关键词命中数选最高者（strongKeywords 命中计 2 分），平手取配置顺序先者，全空落默认分类。
  * 同时返回命中的全部领域 key（domains），供前端筛选「AI + GIS」「AI + CAD」这类组合条目。
  */
+// 标题出现以下强信号时，主分类优先给政策标准或安全应急，避免被正文里的“国家管网”“管网”等油气词抢走。
+const POLICY_TITLE_SIGNAL = /国家标准|行业标准|标准体系|标准发布|发布标准|政策|规划印发|规划发布|发展规划|专项规划|五年规划|发展改革委|国家能源局|条例|法规|通知|办法|指导意见|白皮书/
+const SAFETY_TITLE_SIGNAL = /事故|泄漏|爆炸|应急|抢险|防汛|防台|抗洪|台风|隐患|灾害|火灾|险情/
+
 function classify(item, cfg) {
   const text = `${item.title} ${item.summary}`
   let best = { ...cfg.defaultCategory, hits: 0 }
@@ -236,6 +240,9 @@ function classify(item, cfg) {
       if (text.includes(keyword)) hits += strong.has(keyword) ? 2 : 1
     }
     if (hits > 0) domains.push(category.key)
+    // 政策/安全信号出现在标题时主分类加 2 分，确保标准发布、事故应急类标题归入对应栏目。
+    if (category.key === 'policy' && POLICY_TITLE_SIGNAL.test(item.title)) hits += 2
+    if (category.key === 'safety' && SAFETY_TITLE_SIGNAL.test(item.title)) hits += 2
     if (hits > best.hits) best = { ...category, hits }
   }
   return { category: best, domains }
@@ -252,10 +259,33 @@ function keepItem(item, cfg, now) {
   return ageDays <= cfg.collect.maxAgeDays && ageDays >= -1
 }
 
-/** 重要度打分：基础分 + 类别分 + 一手信源加分 + 高价值关键词 + 时效；限制在 0–100。 */
-function scoreItem(item, category, cfg, source, now) {
+/**
+ * 识别内容体裁：教程/指南、宣传获奖、政策标准、事故应急、工程进展或普通资讯。
+ * 教程与营销稿降权，政策标准/事故应急/工程进展加权，避免操作教程和获奖稿挤进精选。
+ */
+function contentKind(item) {
+  const text = `${item.title} ${item.summary}`
+  if (/教程|指南|教你|技巧|三步|五种|步骤|入门|实例|攻略|实操|怎么|如何|Excel|PMI|一键/.test(text)) return 'tutorial'
+  if (/销售价格|价格调整|价格通告|批复|行政许可|通告/.test(item.title)) return 'routine'
+  // 标题本身就是标准/政策信号时先判为政策标准，避免正文里的“会议”“举行”把它误降为宣传稿。
+  if (POLICY_TITLE_SIGNAL.test(item.title)) return 'policy'
+  if (/喜报|斩获|荣获|获评|入选|参展|参加|出席|亮相|举办|论坛|峰会|会议|签约|战略合作|签署|获奖|大赛|一等奖|二等奖|三等奖|表彰|荣誉|成果丰硕|成效显著|圆满|收官|喜讯|捷报|攻坚战|全力保障|全力护航|积极应对|打响/.test(text)) return 'marketing'
+  if (/国家标准|行业标准|标准体系|标准发布|发布标准|通过审查|政策|规划印发|规划发布|发展改革委|国家能源局|条例|法规|白皮书/.test(text)) return 'policy'
+  if (/事故|泄漏|爆炸|抢险|防汛|火灾|隐患|应急响应|应急救援/.test(text)) return 'safety'
+  if (/开工|投产|建成|贯通|试运|接驳|竣工|验收|并网|扩建|改造/.test(text)) return 'project'
+  return 'news'
+}
+
+/** 各内容体裁对重要度的加减分。 */
+const KIND_DELTA = { tutorial: -22, marketing: -14, routine: -6, policy: 10, safety: 10, project: 6, news: 0 }
+
+/**
+ * 重要度打分：基础分 + 类别分 + 一手信源加分 + 高价值关键词 + 时效 + 体裁调整 + AI 组合加分；
+ * 结果限制在 0–100，教程与营销稿不会进入 75 分以上的精选。
+ */
+function scoreItem(item, category, cfg, source, now, domains = []) {
   const boost = cfg.scoreBoosts
-  let score = 50 + category.baseScore + (source?.official ? boost.officialFirstParty : 0)
+  let score = 45 + category.baseScore + (source?.official ? boost.officialFirstParty : 0)
   let keywordHits = 0
   for (const keyword of boost.highValueKeywords) {
     if (item.title.includes(keyword)) keywordHits += 1
@@ -264,6 +294,11 @@ function scoreItem(item, category, cfg, source, now) {
   const ageDays = (now - Date.parse(`${item.publishedAt}T00:00:00+08:00`)) / 86_400_000
   if (ageDays <= 7) score += boost.recent7Days
   else if (ageDays <= 30) score += boost.recent30Days
+  score += KIND_DELTA[contentKind(item)] ?? 0
+  // AI 与 CAD / GIS / 油气组合是本站的核心主题，命中时小幅加分。
+  if (domains.includes('ai') && (domains.includes('cad') || domains.includes('gis') || domains.includes('oilgas'))) {
+    score += 4
+  }
   return Math.max(0, Math.min(100, Math.round(score)))
 }
 
@@ -328,7 +363,7 @@ async function main() {
       publishedAt: item.publishedAt,
       time: item.time ?? '',
       url: item.url,
-      score: scoreItem(item, category, cfg, source, now),
+      score: scoreItem(item, category, cfg, source, now, domains),
     })
   }
 
