@@ -1,0 +1,204 @@
+{
+  "site": {
+    "name": "管道行业观察",
+    "tagline": "石油天然气管道、CAD、GIS 与 AI 行业情报",
+    "description": "采集国家管网集团、超图软件、中望软件、量子位等公开信源，筛选油气管道及 CAD、GIS、AI 技术与行业发展的关键信息。",
+    "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
+    "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
+  },
+  "collect": {
+    "maxItems": 100,
+    "maxAgeDays": 180,
+    "enrichTop": 24,
+    "requestTimeoutMs": 15000,
+    "userAgent": "Axislab-Industry-News/1.0 (+https://github.com/wuyufan1219/Axislab-Industry-News)"
+  },
+  "sources": [
+    {
+      "id": "pipechina-groupnews",
+      "name": "国家管网集团·集团新闻",
+      "kind": "pipechina_archive",
+      "url": "https://www.pipechina.com.cn/groupnews.html",
+      "official": true
+    },
+    {
+      "id": "pipechina-gzdt",
+      "name": "国家管网集团·工作动态",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/gzdt.html",
+      "pages": 2,
+      "official": true
+    },
+    {
+      "id": "pipechina-industry",
+      "name": "国家管网集团·行业资讯",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/industrynews.html",
+      "pages": 2,
+      "official": true
+    },
+    {
+      "id": "pipechina-qydt",
+      "name": "国家管网集团·企业动态",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/qydt.html",
+      "pages": 2,
+      "official": true
+    },
+    {
+      "id": "gas-in-en",
+      "name": "国际燃气网",
+      "kind": "html_list",
+      "url": "https://gas.in-en.com/",
+      "itemPattern": "<li[^>]*>\\s*<span class=\"date\">\\s*(?<date>[^<]+?)\\s*</span>\\s*<a href=\"(?<href>https://gas\\.in-en\\.com/html/gas-\\d+\\.shtml)\"[^>]*title=\"(?<title>[^\"]+)\""
+    },
+    {
+      "id": "supermap-news",
+      "name": "超图软件",
+      "kind": "html_list",
+      "url": "https://www.supermap.com/zh-cn/a/news/list_2_1.html",
+      "official": true,
+      "itemPattern": "href=\"(?<href>/zh-cn/a/news/2_\\d+\\.html)\"[^>]*>\\s*<b>[^<]*</b>\\s*(?<title>[^<]+?)\\s*</a>\\s*<span>(?<date>[^<]+?)</span>"
+    },
+    {
+      "id": "zwsoft-news",
+      "name": "中望软件",
+      "kind": "html_list",
+      "url": "https://www.zwsoft.cn/news/16",
+      "official": true,
+      "itemPattern": "href=\"(?<href>https://www\\.zwsoft\\.cn/news/16-\\d+\\.html)\"[^>]*>\\s*<p class=\"size18 news-title\">(?<title>[^<]+)</p>\\s*<p class=\"size14 news-des\">(?<summary>[^<]*)</p>\\s*<span class=\"list-date\">(?<date>[^<]+)</span>"
+    },
+    {
+      "id": "zwsoft-insight",
+      "name": "中望软件·行业洞见",
+      "kind": "html_list",
+      "url": "https://www.zwsoft.cn/news/293",
+      "official": true,
+      "itemPattern": "href=\"(?<href>https://www\\.zwsoft\\.cn/news/293-\\d+\\.html)\"[^>]*>\\s*<p class=\"size18 news-title\">(?<title>[^<]+)</p>\\s*<p class=\"size14 news-des\">(?<summary>[^<]*)</p>\\s*<span class=\"list-date\">(?<date>[^<]+)</span>"
+    },
+    {
+      "id": "gstarcad-news",
+      "name": "浩辰CAD",
+      "kind": "html_list",
+      "url": "https://www.gstarcad.com/news/",
+      "official": true,
+      "itemPattern": "href=\"(?<href>https://www\\.gstarcad\\.com/news/\\d+/)\"[\\s\\S]{0,600}?title=\"(?<title>[^\"]+)\"[\\s\\S]{0,300}?news-icon-date\"><i[^>]*></i>(?<date>[^<]+)</span>[\\s\\S]{0,500}?digest\">\\s*(?<summary>[\\s\\S]*?)</p>"
+    },
+    {
+      "id": "3snews",
+      "name": "泰伯网",
+      "kind": "html_list",
+      "url": "https://www.3snews.net/",
+      "itemPattern": "<time class=\"timeago\" datetime=\"(?<date>[^\"]+)\"[^>]*>[^<]*</time>\\s*</p>\\s*<p class=\"title-text\">\\s*<a href=\"(?<href>/newsflashes/\\d+)\"[^>]*>(?<title>[^<]+)</a>"
+    },
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "kind": "rss",
+      "url": "https://www.qbitai.com/feed",
+      "aiOnly": true
+    },
+    {
+      "id": "infoq",
+      "name": "InfoQ",
+      "kind": "rss",
+      "url": "https://www.infoq.cn/feed",
+      "aiOnly": true
+    }
+  ],
+  "comboKeywords": [
+    "CAD", "GIS", "地理信息", "地理空间", "遥感", "测绘", "北斗", "卫星", "地图", "点云", "三维", "实景",
+    "工业软件", "工业", "制造", "工厂", "能源", "油气", "石油", "天然气", "管道", "管网", "电力", "建筑", "BIM",
+    "数字孪生", "矿山", "国土", "国土空间", "规划", "交通", "水利", "气象", "海洋", "无人机", "巡检", "地籍", "不动产",
+    "图纸", "机电", "机械"
+  ],
+  "relevanceKeywords": [
+    "管道", "管网", "输气", "输油", "天然气", "LNG", "液化天然气", "储气", "油气", "燃气", "气田", "气源",
+    "压缩机", "阀室", "清管", "完整性管理", "泄漏", "接卸", "注气", "采气", "油气管网", "石油", "汽油",
+    "柴油", "炼化", "接收站", "油气储运", "成品油", "燃气价格",
+    "CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "建模", "图纸", "设计软件", "仿真", "CAE",
+    "SolidWorks", "中望", "浩辰", "AutoCAD", "Revit", "参数化", "数字样机",
+    "GIS", "地理信息", "遥感", "卫星", "北斗", "测绘", "地图", "空间数据", "时空", "实景三维", "点云",
+    "InSAR", "导航", "空天", "航天", "测绘地理信息",
+    "人工智能", "大模型", "智能体", "AI", "机器学习", "深度学习", "多模态", "数字孪生", "数字化", "智能化",
+    "机器人", "算力", "AIGC", "算法", "开源模型", "芯片", "数据中心"
+  ],
+  "excludePatterns": [
+    "巡视", "巡察", "党建", "党委", "党组", "主题教育", "民主生活会", "组织生活会", "学习贯彻", "重要讲话",
+    "纪念", "逝世", "讣告", "招聘", "招标", "中标公告", "公示", "干部任免", "任免", "团委", "工会", "统战",
+    "乡村振兴", "帮扶", "廉政", "纪律", "党课", "培训班", "青年文明号", "文明号", "论坛", "研讨会",
+    "研讨班", "调研", "出席", "董事会", "座谈", "管网之夜", "创意传播", "技能竞赛", "品牌案例",
+    "招商加盟", "展会", "报名", "直播预告", "课程推荐"
+  ],
+  "categories": [
+    {
+      "key": "oilgas",
+      "name": "油气与管道",
+      "keywords": ["油气", "石油", "天然气", "LNG", "液化天然气", "储气", "燃气", "气田", "气源", "接收站", "炼化", "原油", "成品油", "汽油", "柴油", "油田", "输气", "输油", "长输管道", "管道燃气", "国家管网", "油气管网", "管道储运", "管网"],
+      "baseScore": 12
+    },
+    {
+      "key": "project",
+      "name": "工程与项目",
+      "keywords": ["工程", "项目", "开工", "投产", "贯通", "建成", "施工", "焊接", "穿越", "试运", "接驳", "扩建", "改造", "竣工", "验收", "并网"],
+      "baseScore": 12
+    },
+    {
+      "key": "safety",
+      "name": "安全与应急",
+      "keywords": ["安全", "应急", "抢险", "防汛", "地震", "台风", "寒潮", "泄漏", "事故", "隐患", "防灾", "救援", "攻防", "漏洞"],
+      "baseScore": 12
+    },
+    {
+      "key": "policy",
+      "name": "政策与标准",
+      "keywords": ["政策", "规划", "监管", "国家能源局", "发改委", "办法", "通知", "标准", "条例", "法规", "意见", "方案", "规范", "GB", "SY/T", "白皮书", "报告发布"],
+      "baseScore": 12
+    },
+    {
+      "key": "cad",
+      "name": "CAD 与设计",
+      "keywords": ["CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "建模", "图纸", "设计软件", "仿真", "CAE", "SolidWorks", "中望", "浩辰", "AutoCAD", "Revit", "参数化", "数字样机", "3D设计", "工业设计", "出图", "曲面"],
+      "strongKeywords": ["CAD", "EPLAN", "PLM", "BIM", "工业软件", "三维设计", "中望", "浩辰", "AutoCAD", "SolidWorks"],
+      "baseScore": 10
+    },
+    {
+      "key": "gis",
+      "name": "GIS 与空间信息",
+      "keywords": ["GIS", "地理信息", "遥感", "卫星", "北斗", "测绘", "地图", "空间数据", "时空", "实景三维", "点云", "InSAR", "导航", "空天", "航天", "空间智能", "地理空间", "地籍", "不动产", "三维可视化", "一张图", "国土空间", "空间治理"],
+      "strongKeywords": ["GIS", "地理信息", "遥感", "北斗", "测绘", "时空", "实景三维", "地理空间", "国土空间"],
+      "baseScore": 10
+    },
+    {
+      "key": "ai",
+      "name": "AI 与数字化",
+      "keywords": ["人工智能", "大模型", "智能体", "AI", "机器学习", "深度学习", "多模态", "数字孪生", "数字化", "智能化", "机器人", "算力", "AIGC", "算法", "开源模型", "芯片", "数据中心"],
+      "baseScore": 10
+    },
+    {
+      "key": "tech",
+      "name": "科技与装备",
+      "keywords": ["国产化", "技术", "装备", "智能", "科技", "创新", "研发", "专利", "首台", "突破", "压缩机", "阀门", "检测", "监测", "无人机", "完整性"],
+      "baseScore": 8
+    },
+    {
+      "key": "cooperation",
+      "name": "合作与交流",
+      "keywords": ["签约", "合作", "交流", "成立", "揭牌", "战略", "共建", "携手", "拜访", "会见", "会谈"],
+      "baseScore": 4
+    }
+  ],
+  "defaultCategory": {
+    "key": "industry",
+    "name": "行业动态",
+    "baseScore": 4
+  },
+  "scoreBoosts": {
+    "highValueKeywords": ["首个", "首条", "首座", "最大", "首次", "投产", "开工", "建成", "贯通", "事故", "应急", "政策", "规划", "保供", "突破", "大模型", "智能体", "国产化", "开源", "发布"],
+    "perKeyword": 4,
+    "maxKeywordBoost": 16,
+    "officialFirstParty": 10,
+    "recent7Days": 10,
+    "recent30Days": 5
+  }
+}
