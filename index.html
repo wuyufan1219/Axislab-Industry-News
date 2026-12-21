@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>管道行业观察 · 石油天然气管道行业情报</title>
+    <meta name="description" content="采集国家管网集团等官方信源，筛选石油天然气管道行业的关键信息。" />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">管</span>
+          <span class="brand-text">
+            <strong>管道行业观察</strong>
+            <small>石油天然气管道行业情报</small>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="站点导航">
+          <a href="#list">关键信息</a>
+          <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub 仓库</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>行业关键信息</h1>
+          <p id="intro">从公开信源采集、筛选与归类的石油天然气管道行业动态。</p>
+        </div>
+        <dl class="stats" id="stats" aria-label="数据概览"></dl>
+      </section>
+
+      <section class="toolbar" aria-label="筛选">
+        <div class="chips" id="chips" role="tablist" aria-label="按分类筛选"></div>
+        <label class="search">
+          <span class="sr-only">搜索</span>
+          <input id="search" type="search" placeholder="搜索标题、摘要或来源" autocomplete="off" />
+        </label>
+      </section>
+
+      <section id="list" class="news-list" aria-live="polite"></section>
+      <p id="empty" class="empty" hidden>没有匹配的信息。</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p id="footer-note"></p>
+        <p><a id="footer-repo" href="#" target="_blank" rel="noopener">查看源码与采集配置</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

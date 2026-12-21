@@ -1,0 +1,36 @@
+# 定时采集管道行业新闻并提交 data/news.json；也可在 Actions 页手动触发。
+name: Collect industry news
+
+on:
+  schedule:
+    - cron: '20 0 * * *' # 每天 08:20（北京时间）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-news
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run collector
+        run: node scripts/collect.mjs
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/news.json; then
+            echo "no changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          git commit -m "数据：定时采集行业新闻"
+          git push

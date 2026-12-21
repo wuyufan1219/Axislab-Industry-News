@@ -1,0 +1,141 @@
+{
+  "site": {
+    "name": "管道行业观察",
+    "tagline": "石油天然气管道行业情报",
+    "description": "采集国家管网集团等官方信源，筛选石油天然气管道行业的关键信息。",
+    "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
+    "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
+  },
+  "collect": {
+    "maxItems": 80,
+    "maxAgeDays": 90,
+    "enrichTop": 15,
+    "requestTimeoutMs": 15000,
+    "userAgent": "Axislab-Industry-News/1.0 (+https://github.com/wuyufan1219/Axislab-Industry-News)"
+  },
+  "sources": [
+    {
+      "id": "pipechina-groupnews",
+      "name": "国家管网集团·集团新闻",
+      "kind": "pipechina_archive",
+      "url": "https://www.pipechina.com.cn/groupnews.html"
+    },
+    {
+      "id": "pipechina-gzdt",
+      "name": "国家管网集团·工作动态",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/gzdt.html",
+      "pages": 2
+    },
+    {
+      "id": "pipechina-industry",
+      "name": "国家管网集团·行业资讯",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/industrynews.html",
+      "pages": 2,
+      "requireKeywords": true
+    },
+    {
+      "id": "pipechina-qydt",
+      "name": "国家管网集团·企业动态",
+      "kind": "pipechina_list",
+      "url": "https://www.pipechina.com.cn/qydt.html",
+      "pages": 2
+    }
+  ],
+  "relevanceKeywords": ["管道", "管网", "输气", "输油", "天然气", "LNG", "液化天然气", "储气", "油气", "燃气", "气田", "气源", "压缩机", "阀室", "清管", "完整性管理", "泄漏", "接卸", "注气", "采气", "油气管网", "石油", "汽油", "柴油", "炼化", "接收站", "油气储运"],
+  "excludePatterns": [
+    "巡视",
+    "巡察",
+    "党建",
+    "党委",
+    "党组",
+    "主题教育",
+    "民主生活会",
+    "组织生活会",
+    "学习贯彻",
+    "重要讲话",
+    "纪念",
+    "逝世",
+    "讣告",
+    "招聘",
+    "招标",
+    "中标公告",
+    "公示",
+    "干部任免",
+    "任免",
+    "团委",
+    "工会",
+    "统战",
+    "乡村振兴",
+    "帮扶",
+    "廉政",
+    "纪律",
+    "党课",
+    "培训班",
+    "青年文明号",
+    "文明号",
+    "论坛",
+    "研讨会",
+    "研讨班",
+    "调研",
+    "出席",
+    "董事会",
+    "座谈",
+    "管网之夜",
+    "创意传播",
+    "技能竞赛",
+    "品牌案例"
+  ],
+  "categories": [
+    {
+      "key": "project",
+      "name": "工程与项目",
+      "keywords": ["工程", "项目", "开工", "投产", "贯通", "建成", "施工", "焊接", "穿越", "试运", "接驳", "扩建", "改造", "竣工", "验收", "并网", "建设"],
+      "baseScore": 12
+    },
+    {
+      "key": "safety",
+      "name": "安全与应急",
+      "keywords": ["安全", "应急", "抢险", "防汛", "地震", "台风", "寒潮", "泄漏", "事故", "隐患", "防灾", "救援"],
+      "baseScore": 12
+    },
+    {
+      "key": "policy",
+      "name": "政策与监管",
+      "keywords": ["政策", "规划", "监管", "国家能源局", "发改委", "办法", "通知", "标准", "条例", "法规", "意见", "方案"],
+      "baseScore": 12
+    },
+    {
+      "key": "operation",
+      "name": "运行与保供",
+      "keywords": ["保供", "输送", "输量", "接卸", "运行", "调度", "储气", "注气", "采气", "LNG", "计量", "冬供", "迎峰度冬", "气量", "供应"],
+      "baseScore": 8
+    },
+    {
+      "key": "tech",
+      "name": "科技与装备",
+      "keywords": ["国产化", "技术", "装备", "智能", "数字化", "科技", "创新", "研发", "专利", "首台", "突破", "压缩机", "阀门", "检测", "监测", "无人机", "完整性", "管道局"],
+      "baseScore": 8
+    },
+    {
+      "key": "cooperation",
+      "name": "合作与交流",
+      "keywords": ["签约", "合作", "交流", "成立", "揭牌", "战略", "共建", "携手", "拜访", "会见", "会谈"],
+      "baseScore": 4
+    }
+  ],
+  "defaultCategory": {
+    "key": "industry",
+    "name": "行业动态",
+    "baseScore": 4
+  },
+  "scoreBoosts": {
+    "highValueKeywords": ["首个", "首条", "首座", "最大", "首次", "投产", "开工", "建成", "贯通", "事故", "应急", "政策", "规划", "保供", "突破"],
+    "perKeyword": 4,
+    "maxKeywordBoost": 16,
+    "officialFirstParty": 10,
+    "recent7Days": 10,
+    "recent30Days": 5
+  }
+}
