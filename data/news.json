@@ -6,62 +6,64 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-22T06:45:05.759Z",
+  "generatedAt": "2026-12-23T06:00:44.133Z",
   "stats": {
-    "total": 32,
+    "total": 31,
     "byCategory": {
-      "GIS 与空间信息": 23,
       "CAD 与设计": 8,
+      "工程与项目": 1,
+      "GIS 与空间信息": 21,
       "合作与交流": 1
     }
   },
   "items": [
     {
-      "id": "33058119",
-      "title": "2070万，航天驭星中标北京邮电大学低轨卫星无感切换的微波通信系统采购项目",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "id": "https://www.gstarcad.com/news/562/",
+      "title": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
+      "summary": "随着电网公司标准化建设与数字化移交要求持续深化，配网工程设计行业对自主可控、勘察设计造价一体化以及数字化成果交付的需求日益迫切。浩辰软件在推进电力行业生态合作中感受到：CAD平台的自主可控与配网专业设...",
+      "source": "浩辰CAD",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
       "domains": [
         "project",
-        "gis"
+        "cad",
+        "ai",
+        "cooperation"
       ],
-      "publishedAt": "2026-12-22",
-      "time": "12:38",
-      "url": "https://www.3snews.net/newsflashes/33058119",
-      "score": 63
+      "publishedAt": "2026-12-23",
+      "time": "",
+      "url": "https://www.gstarcad.com/news/562/",
+      "score": 75
     },
     {
-      "id": "33058135",
-      "title": "1295万，荆州大数据集团、中移系统集成联合中标数字荆州建设项目“时空云平台建设工程（空间基础信息平台－数智一张图）”",
+      "id": "33058133",
+      "title": "580.5万，四维图新中标上海烟草集团有限责任公司2027-2029年电子地图运维服务项目",
       "summary": "",
       "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "category": "工程与项目",
+      "categoryKey": "project",
       "domains": [
         "project",
         "gis"
       ],
-      "publishedAt": "2026-12-22",
-      "time": "12:22",
-      "url": "https://www.3snews.net/newsflashes/33058135",
-      "score": 63
+      "publishedAt": "2026-12-23",
+      "time": "12:07",
+      "url": "https://www.3snews.net/newsflashes/33058133",
+      "score": 65
     },
     {
-      "id": "33058215",
-      "title": "1128万，长光卫星预中标民用遥感数据引接摄影测量与遥感服务采购项目（包2）（二次）",
+      "id": "33058197",
+      "title": "中国信通院专家：卫星互联网正处于迈向规模化商用的关键期",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
       "domains": [
-        "project",
         "gis"
       ],
-      "publishedAt": "2026-12-22",
-      "time": "12:12",
-      "url": "https://www.3snews.net/newsflashes/33058215",
+      "publishedAt": "2026-12-23",
+      "time": "11:15",
+      "url": "https://www.3snews.net/newsflashes/33058197",
       "score": 63
     },
     {
@@ -186,7 +188,7 @@
       "publishedAt": "2026-11-23",
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5312.html",
-      "score": 53
+      "score": 49
     },
     {
       "id": "https://www.gstarcad.com/news/552/",
@@ -203,24 +205,6 @@
       "time": "",
       "url": "https://www.gstarcad.com/news/552/",
       "score": 49
-    },
-    {
-      "id": "https://www.gstarcad.com/news/551/",
-      "title": "浩辰软件投资企业子虔科技获宁德时代独家战略投资",
-      "summary": "近日，浩辰软件投资企业、AI工业研发平台子虔科技宣布完成新一轮融资，本轮由宁德时代独家战略投资。2025年，浩辰软件与子虔科技达成战略合作及配套OEM合作。此后，浩辰软件通过战略投资间接持有子虔科技股...",
-      "source": "浩辰CAD",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad",
-        "ai",
-        "tech",
-        "cooperation"
-      ],
-      "publishedAt": "2026-11-20",
-      "time": "",
-      "url": "https://www.gstarcad.com/news/551/",
-      "score": 53
     },
     {
       "id": "2_5302",
