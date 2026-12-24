@@ -6,17 +6,98 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-23T06:00:44.133Z",
+  "generatedAt": "2026-12-24T06:05:38.164Z",
   "stats": {
-    "total": 31,
+    "total": 70,
     "byCategory": {
-      "CAD 与设计": 8,
-      "工程与项目": 1,
-      "GIS 与空间信息": 21,
-      "合作与交流": 1
+      "工程与项目": 3,
+      "GIS 与空间信息": 24,
+      "CAD 与设计": 10,
+      "油气与管道": 27,
+      "合作与交流": 1,
+      "AI 与数字化": 1,
+      "安全与应急": 3,
+      "行业动态": 1
     }
   },
   "items": [
+    {
+      "id": "519077",
+      "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
+      "summary": "通用AI的工业化改造",
+      "source": "量子位",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "project",
+        "ai"
+      ],
+      "publishedAt": "2026-12-24",
+      "time": "12:05",
+      "url": "https://www.qbitai.com/2026/12/519077.html",
+      "score": 75
+    },
+    {
+      "id": "33058162",
+      "title": "贵州省北斗卫星导航定位基准站网建设项目通过专家验收",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "project",
+        "gis"
+      ],
+      "publishedAt": "2026-12-24",
+      "time": "11:29",
+      "url": "https://www.3snews.net/newsflashes/33058162",
+      "score": 69
+    },
+    {
+      "id": "33058050",
+      "title": "广西：推动地理信息与北斗等产业创新发展，支持有条件的地区发展低空经济等新兴产业",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis"
+      ],
+      "publishedAt": "2026-12-24",
+      "time": "12:28",
+      "url": "https://www.3snews.net/newsflashes/33058050",
+      "score": 63
+    },
+    {
+      "id": "33058066",
+      "title": "日本宣布将发射太空领域感知卫星",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis"
+      ],
+      "publishedAt": "2026-12-24",
+      "time": "11:39",
+      "url": "https://www.3snews.net/newsflashes/33058066",
+      "score": 63
+    },
+    {
+      "id": "33058146",
+      "title": "湖北建立卫星遥感影像统筹共享机制",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis"
+      ],
+      "publishedAt": "2026-12-24",
+      "time": "11:36",
+      "url": "https://www.3snews.net/newsflashes/33058146",
+      "score": 63
+    },
     {
       "id": "https://www.gstarcad.com/news/562/",
       "title": "浩辰软件携手特能博世 打造国产配网设计数智化新标杆",
@@ -36,34 +117,34 @@
       "score": 75
     },
     {
-      "id": "33058133",
-      "title": "580.5万，四维图新中标上海烟草集团有限责任公司2027-2029年电子地图运维服务项目",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "工程与项目",
-      "categoryKey": "project",
+      "id": "519067",
+      "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+      "summary": "TensorAxiom 探索物理 AI 全新的 Scaling 方向，在 12 个领域的 30 项仿真任务中达到工业级精度",
+      "source": "量子位",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
       "domains": [
-        "project",
-        "gis"
+        "cad",
+        "ai"
       ],
       "publishedAt": "2026-12-23",
-      "time": "12:07",
-      "url": "https://www.3snews.net/newsflashes/33058133",
-      "score": 65
+      "time": "18:32",
+      "url": "https://www.qbitai.com/2026/12/519067.html",
+      "score": 71
     },
     {
-      "id": "33058197",
-      "title": "中国信通院专家：卫星互联网正处于迈向规模化商用的关键期",
+      "id": "518985",
+      "title": "英伟达物理仿真引擎底层，塞进了一位中国「冠军」",
       "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "source": "量子位",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
       "domains": [
-        "gis"
+        "cad"
       ],
       "publishedAt": "2026-12-23",
-      "time": "11:15",
-      "url": "https://www.3snews.net/newsflashes/33058197",
+      "time": "13:39",
+      "url": "https://www.qbitai.com/2026/12/518985.html",
       "score": 63
     },
     {
@@ -79,7 +160,22 @@
       "publishedAt": "2026-12-17",
       "time": "",
       "url": "https://www.gstarcad.com/news/561/",
-      "score": 49
+      "score": 45
+    },
+    {
+      "id": "3006646",
+      "title": "国家管网集团全力保障天然气平稳有序输送‌",
+      "summary": "近日，全国多地迎来大范围降温和雨雪天气，冬季天然气保供进入攻坚关键期。面对强降雪和随之而来的用气高峰，国家管网集团第一时间落实保供举措，统筹用好调峰资源，优化管网运行，全力保障天然...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-12-14",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006646.html",
+      "score": 55
     },
     {
       "id": "https://www.gstarcad.com/news/559/",
@@ -176,6 +272,38 @@
       "score": 53
     },
     {
+      "id": "3006490",
+      "title": "国家管网集团河口—临夏支线天然气管道建成投产",
+      "summary": "11月20日，国家管网集团河口—临夏支线天然气管道顺利建成投产，为甘南地区再增一条供气通道，有效提升区域天然气保障能力。河口—临夏支线天然气管道是提升区域管网安全运行水平、保障当地...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-11-24",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006490.html",
+      "score": 79
+    },
+    {
+      "id": "3006491",
+      "title": "国家管网在粤天然气管道累计输气突破1200亿立方米",
+      "summary": "截至11月19日，国家管网集团在粤天然气管道自并网运营以来，累计向广东省输气突破1200亿立方米，相当于替代标准煤约1.43亿吨，减少二氧化碳排放当量超1.6亿吨，有力支撑广东能源...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-11-24",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006491.html",
+      "score": 75
+    },
+    {
       "id": "2_5312",
       "title": "S-100海洋空间数据生产系统获2026地理信息科技进步一等奖",
       "summary": "近日，中国地理信息产业协会公布2026年度地理信息科技进步奖获奖名单，由中国海道测量局牵头、超图软件深度参与的“首套全国产S-100海洋空间数据生产系统与产品应用体系”项目获一等奖。标准迭代窗口期现有工具链面临适配挑战国际海道测量组织（IHO）正推动全球海图从传统S-57向S-100标准迭代，S-100将成为未来海洋地理空间信息的通用",
@@ -205,6 +333,36 @@
       "time": "",
       "url": "https://www.gstarcad.com/news/552/",
       "score": 49
+    },
+    {
+      "id": "3006424",
+      "title": "国家管网集团全力护航APEC峰会",
+      "summary": "11月15日，来自加拿大的“青城号”LNG运输船在国家管网集团深圳LNG接收站顺利离泊。该船向接收站卸载5.9万吨液化天然气，为即将举办的2026年亚太经合组织（APEC）第三十三...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-11-19",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006424.html",
+      "score": 51
+    },
+    {
+      "id": "3006392",
+      "title": "国家管网集团全面打响保供攻坚战",
+      "summary": "11月15日，我国北方全面进入供暖季，今冬明春天然气保供转入实战攻坚。为迎战冬供，国家管网集团落实“冬夏一体化”保供机制，超前谋划部署，多措并举为保供冲峰蓄能备战。天然气“全国一张...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-11-16",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006392.html",
+      "score": 55
     },
     {
       "id": "2_5302",
@@ -237,6 +395,26 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5301.html",
       "score": 67
+    },
+    {
+      "id": "3006334",
+      "title": "国家管网集团两项成果入选能源领域首台（套）重大技术装备清单",
+      "summary": "近日，国家能源局公布第六批能源领域首台（套）重大技术装备清单。国家管网集团油气管道冗余自由度外焊机器人、超大规模长输天然气管网在线仿真系统2项成果入选，这是国家管网集团自成立以来第...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "policy",
+        "cad",
+        "ai",
+        "tech",
+        "cooperation"
+      ],
+      "publishedAt": "2026-11-06",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006334.html",
+      "score": 55
     },
     {
       "id": "2_5300",
@@ -282,6 +460,102 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5298.html",
       "score": 63
+    },
+    {
+      "id": "3006261",
+      "title": "兰成原油管道累计输油突破1亿吨",
+      "summary": "10月30日，国家管网集团兰成原油管道累计输送原油突破1亿吨，为服务保障民生和区域经济发展注入强劲动能。兰成原油管道是油气“全国一张网”的重要组成部分，北起甘肃兰州，南抵四川彭州，...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-10-30",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006261.html",
+      "score": 69
+    },
+    {
+      "id": "3006241",
+      "title": "中缅原油管道累计输油突破1亿吨",
+      "summary": "10月26日，中缅原油管道累计输油突破1亿吨，为云南及周边区域优化油气资源配置、推动经济社会高质量发展筑牢能源根基。中缅原油管道是我国第四大能源进口通道，起于缅甸，国内段全长618...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-10-26",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006241.html",
+      "score": 69
+    },
+    {
+      "id": "3006217",
+      "title": "重磅发布！国家管网一场景入选首批标志性重大应用场景项目",
+      "summary": "10月20日，国家发展改革委等部门推出首批136项标志性重大应用场景项目清单，国家管网集团牵头的战略基础设施应用场景成功入选。场景是用于系统性验证新技术、新产品、新业态产业化应用以...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project",
+        "policy",
+        "cooperation"
+      ],
+      "publishedAt": "2026-10-23",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006217.html",
+      "score": 55
+    },
+    {
+      "id": "3006202",
+      "title": "国内首个LNG接收站生产监视与应急指挥中心试运行",
+      "summary": "近日，国家管网集团液化天然气公司生产监视与应急指挥中心圆满完成基础功能建设，正式进入调试运行阶段。作为国内首个LNG接收站生产监视与应急指挥中心，该中心由建设阶段全面转入实战检验阶段，标志着液化天然气公司在集约化、智能化管控征程上迈出里程碑式一步。该中心按照“集中监视、集中巡检、远程控制、运检维一体化”思路，依托生产控制网、生产综合业务支撑网、管理信息网，构建“云—边—端”协同架构，严格落实网络安全等级保护要求，实现数据安全、高效、可靠传输。项目建成投用后，将实现对各LNG接收站生产运行数据的远程实时监视、集中调度指挥和应急协同处置，覆盖大连、天津、粤东、深圳、海南、漳州等8座已投产接收站及龙...",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-10-22",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006202.html",
+      "score": 79
+    },
+    {
+      "id": "3006203",
+      "title": "福建天然气管网与广东天然气管网联通工程（福建段）正式开工",
+      "summary": "10月16日，国家管网集团福建天然气管网与广东天然气管网联通工程（福建段）正式开工，项目建成后将打通福建和广东两省天然气互联互通通道，完善东南沿海天然气管网布局，助力天然气“全国一张网”建设。工程起自海西管网二期诏安分输站，止于福建省漳州市诏安县闽粤省界处，全长18.87公里，管径813毫米，设计压力10兆帕，设计年输气能力10.58亿立方米，具备正反输功能。项目建成后，将实现海西管网二期和广东省网粤东管网主干管线的互联互通，提高福建、广东两省管网供气安全性和调气灵活性及供气保障能力，完善东南沿海多气源互补格局，助力“双碳”目标落地，为沿线工业发展、民生用气提供稳定清洁能源支撑，赋能经济社会高...",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-10-22",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006203.html",
+      "score": 75
+    },
+    {
+      "id": "3006201",
+      "title": "国家管网集团东北地区首个“光伏+绿电”输油站示范项目绿色节能成果丰硕",
+      "summary": "近日，国家管网集团东北公司凌海输油站分布式光伏电站顺利完成第1个完整年稳定运行。作为国家管网集团在东北地区首个落地的“光伏+绿电”输油站示范项目，该电站投产以来设备运行平稳、效能持续释放，“光电互补、自发自用”绿色供能模式成果丰硕，为规模化推进绿色低碳转型，积累了可复制、可推广的实践经验。2025年，为盘活闲置资源、深挖节能降碳潜力，东北公司统筹场站资源，依托凌海输油站12.54亩闲置土地资源，科学布局安装794块580峰瓦高效光伏组件。项目发电通过逆变器升压后接入站内6千伏配电系统，全程直接为输油主泵、站场生产设备及日常办公生活提供清洁电力，实现绿电就地生产、就地消纳，大幅提升能源利用效率。...",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-10-22",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006201.html",
+      "score": 55
     },
     {
       "id": "2_5280",
@@ -362,6 +636,21 @@
       "score": 75
     },
     {
+      "id": "3006127",
+      "title": "揭阳—大安管线实现首输汽油",
+      "summary": "10月3日11时17分，随着5000吨92号汽油在惠州中油大安油库顺利完成下载，国家管网集团华南公司珠三角成品油管道揭阳至大安段首次汽油管输作业圆满完成。该批次汽油于9月29日19时30分从中国石油广东石化首站正式入网输送。这标志着该管线在稳定输送柴油的基础上，正式打通汽油管输全流程，粤东地区成品油多品类管网调运能力实现重要突破，有效释放管道输运潜能，为粤港澳大湾区、粤东地区成品油保供稳供再添坚实保障。珠三角成品油管道揭阳—大安段是广东省“十四五”重点能源配套项目，管线起自中石油广东石化首站，途经华南公司惠来输油站，沿线分布多座线路阀室，终抵华南公司惠州大安站，管线全长241.9公里，设计压力...",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-10-10",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006127.html",
+      "score": 65
+    },
+    {
       "id": "2_5274",
       "title": "超图软件与湖南时空信息数据有限公司签署战略合作协议",
       "summary": "9月19日，第五届北斗规模应用国际峰会在湖南株洲落幕。峰会期间举办“时空数据流通服务中心揭牌仪式”，超图软件与湖南时空信息数据有限公司签署战略合作协议，参与湖南时空数据交易流通与综合应用平台建设。湖南省是全国数据要素市场化配置改革试点省份，正全力推进湖南时空信息数据交易中心建设。湖南时空信息数据有限公司作为湖南省时空数据流通服务的核心载体和时空数据规模化应用的孵化平台，围绕时空数据运营和流通开展时空数据增值服务，推进全省乃至全国时空数据规模化应用。此次签约，双方本着资源互补、共建共赢、...",
@@ -376,6 +665,36 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5274.html",
       "score": 49
+    },
+    {
+      "id": "3006105",
+      "title": "宁夏原油外输管网累计输油突破2亿吨",
+      "summary": "10月6日，宁夏原油外输管网累计输送原油突破2亿吨。作为长庆油田原油外输的核心通道和西北原油资源跨区域调配的关键枢纽，有力优化油气资源配置，保障炼化企业稳定运行，为西部地区高质量发...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-10-06",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006105.html",
+      "score": 69
+    },
+    {
+      "id": "3006071",
+      "title": "国家管网集团海南环岛管网累计输气超350亿立方米",
+      "summary": "9月23日，国家管网集团海南环岛管网累计输送清洁天然气超350亿立方米，折合替代标煤约4660万吨，相当于减少粉尘排放约2540万吨，二氧化碳排放约5120万吨，为海南自贸港高质量...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-24",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006071.html",
+      "score": 65
     },
     {
       "id": "2_5272",
@@ -425,6 +744,21 @@
       "score": 49
     },
     {
+      "id": "3006052",
+      "title": "J. Pipeline Sci. Eng.入选2025年度世界一流科技期刊目录",
+      "summary": "近日，中国科学技术信息研究所正式发布2025年度世界一流科技期刊目录，由国家管网集团主管、研究总院主办的英文学术期刊Journal of Pipeline Science and ...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-09-20",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006052.html",
+      "score": 51
+    },
+    {
       "id": "2_5266",
       "title": "超图软件参展INTERGEO 2026，AI与空间智能成交流热点",
       "summary": "9月15日，INTERGEO 2026在德国慕尼黑开幕。作为全球地理空间领域极具影响力的专业展会，INTERGEO 2026覆盖测绘、GIS、BIM、无人机、智慧城市等众多领域。本届展会以“智慧世界的灵感”为主题，集中展示数字孪生、地球观测、可持续城市发展等领域的前沿技术与应用成果。超图软件携全栈GIS和空间智能创新产品、智能化数据处理技术及多行业成熟解决方案参展。围绕空间数据生产与管理、智能分析及行业落地应用，超图软件集中展示了空间智能体、点云与遥感数据处理、自动化数据生产、跨平台数据迁移等核心技术，B...",
@@ -440,6 +774,39 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5266.html",
       "score": 53
+    },
+    {
+      "id": "3006032",
+      "title": "油气“全国一张网”如何更贯通高效",
+      "summary": "9月14日，《人民日报》发布《油气“全国一张网”如何更贯通高效》，展示国家管网集团“全国一张网”惠民利企和保障国家能源安全的生动实践。到二〇三〇年全国油气长输管网规模达二十二万公里...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-09-17",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006032.html",
+      "score": 47
+    },
+    {
+      "id": "3006021",
+      "title": "AI赋能讲好管网故事 展现能源报国责任担当",
+      "summary": "当硬核能源工程遇上前沿人工智能（AI）技术，传统行业故事如何换新表达、直抵人心？在能源绿色转型与数字变革深度交融的当下，能源行业如何创新传播方式，让藏在万里管网里、守护万家灯火的奋...",
+      "source": "国家管网集团·集团新闻",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
+      "domains": [
+        "oilgas",
+        "project",
+        "ai"
+      ],
+      "publishedAt": "2026-09-15",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006021.html",
+      "score": 45
     },
     {
       "id": "16-16265",
@@ -459,9 +826,73 @@
       "score": 53
     },
     {
+      "id": "3005921",
+      "title": "发挥全国一张网作用 助力新型能源质能网建设",
+      "summary": "近期，《国资报告》杂志第8期刊登了国家石油天然气管网集团有限公司的署名文章《发挥全国一张网作用 助力新型能源质能网建设》，全文如下。发挥全国一张网作用 助力新型能源质能网建设国家石...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-08-28",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005921.html",
+      "score": 65
+    },
+    {
+      "id": "3005899",
+      "title": "黑河—大庆天然气管道正式开工",
+      "summary": "8月26日，国家石油天然气发展“十五五”规划项目黑河—大庆天然气管道工程在黑龙江省孙吴县正式开工，建成后将进一步巩固国家油气战略通道，为保障国家能源安全、推动新时代东北全面振兴注入...",
+      "source": "国家管网集团·集团新闻",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "oilgas",
+        "project",
+        "cooperation"
+      ],
+      "publishedAt": "2026-08-26",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005899.html",
+      "score": 75
+    },
+    {
+      "id": "3005892",
+      "title": "霍尔果斯压气首站累计输送天然气突破6000亿立方米",
+      "summary": "8月22日，国家管网集团西部管道公司霍尔果斯压气首站累计输送天然气突破6000亿立方米。自2009年投产以来，这座西气东输二线、三线的“龙头站”已安全平稳运行17年，持续为全国能源...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-08-24",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005892.html",
+      "score": 75
+    },
+    {
+      "id": "3005872",
+      "title": "奋战122个小时！管网铁军河南周口抗洪归来",
+      "summary": "受台风“白海豚”影响，河南省周口市川汇区贾鲁河堤坝出现溃口，周边区域发生严重内涝。连日来，在周口抗洪排涝现场，国家管网集团徐州维抢修中心（国家油气管道应急救援徐州队）与其他8支国家...",
+      "source": "国家管网集团·集团新闻",
+      "category": "安全与应急",
+      "categoryKey": "safety",
+      "domains": [
+        "oilgas",
+        "safety"
+      ],
+      "publishedAt": "2026-08-22",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005872.html",
+      "score": 75
+    },
+    {
       "id": "2_5233",
       "title": "浙江省国土空间规划研究院携手超图，共探生成式AI落地创新",
-      "summary": "存量更新时代，国土空间规划正从粗放式管理向精细化治理转型。传统规划存在数据整合难、分析能力弱、编制效率低等痛点，如何依托数智化手段提升规划编制效能与决策科学性，成为行业重要的探索方向。自2023年起，浙江省国土空间规划研究院联合超图软件，持续开展生成式AI在国土空间规划领域的技术应用研究。双方依托“空间生成式AI+多模态模型+实景三维数据”融合的技术路线，基于SD大模型，融合上海城算信息科技规划推演相关模型，构建覆盖“片区-地块”多尺度、贯穿“基底速构-形态推演-风貌协同”全流程的三维空间形态智...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -491,9 +922,102 @@
       "score": 63
     },
     {
+      "id": "3005814",
+      "title": "连云港至仪征原油管道连淮段投产成功",
+      "summary": "8月13日，国家石油天然气基础设施重点项目——连云港至仪征原油管道工程连云港至淮安段投产一次成功。这是我国“十五五”开局投产的首条千万吨级原油管道，对优化我国中东部地区供能结构、完...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-08-13",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005814.html",
+      "score": 75
+    },
+    {
+      "id": "3005813",
+      "title": "国家管网集团改革深化提升行动再获A级",
+      "summary": "近日，国务院国资委公布了2025年度中央企业改革深化提升行动重点任务考核评价结果。国家管网集团再次获评A级，综合评价跻身央企前十。国家管网集团坚持以习近平新时代中国特色社会主义思想...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-08-12",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005813.html",
+      "score": 51
+    },
+    {
+      "id": "3005778",
+      "title": "国家管网集团运载无人机解锁天然气管道工程应用新场景",
+      "summary": "",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project",
+        "tech"
+      ],
+      "publishedAt": "2026-08-06",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005778.html",
+      "score": 65
+    },
+    {
+      "id": "3005776",
+      "title": "西气东输二三线果子沟管道工程2号隧道贯通",
+      "summary": "",
+      "source": "国家管网集团·企业动态",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "project"
+      ],
+      "publishedAt": "2026-08-01",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005776.html",
+      "score": 75
+    },
+    {
+      "id": "3005779",
+      "title": "2759万立方米！北方管道公司服务雄安新区建设交出年度保供答卷",
+      "summary": "",
+      "source": "国家管网集团·企业动态",
+      "category": "行业动态",
+      "categoryKey": "industry",
+      "domains": [],
+      "publishedAt": "2026-08-01",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005779.html",
+      "score": 61
+    },
+    {
+      "id": "3005729",
+      "title": "国家管网集团天津综合试验基地建设全面启动",
+      "summary": "7月28日，国家管网集团天津综合试验基地管道内检测器研制试验中心建设项目推进会在天津滨海-中关村科技园举行，标志着国家管网集团天津综合试验基地进入全面建设阶段。天津综合试验基地是国...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project",
+        "tech"
+      ],
+      "publishedAt": "2026-07-28",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005729.html",
+      "score": 65
+    },
+    {
       "id": "2_5208",
       "title": "超图软件与万朗水务深化合作，推进“GIS+城市水网”智慧升级",
-      "summary": "近日，超图软件总工程师罗亚、自规住建和大数据产品线副总裁崔晓东一行到访万朗水务科技集团。万朗水务科技集团董事长樊雪莲、总经理陈伟等接待并参与座谈。双方就GIS、CIM技术在城市管网业务中的融合应用进行了深入交流，共同探讨智慧水务领域的合作路径。 座谈中，超图软件华东大区上海自建数销售团队陈臻鸿介绍了超图在全空间一体化及新一代三维GIS等方面的空间智能软件技术能力。产品线总工程师林林详细分享了超图CIM平台、数字孪生技术在城市管网中的落地成果，结合巴中、成都、丽水、临沂等地的实战案例，展...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -505,6 +1029,100 @@
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5208.html",
       "score": 63
+    },
+    {
+      "id": "3005689",
+      "title": "抓常抓长 固本培元 国家管网推动警示教育融入日常 融入文化 融入治理",
+      "summary": "树立和践行正确政绩观学习教育开展以来，国家管网集团以警示教育固本培元、纠偏正向，坚持常态化施教、浸润化育人、系统化施治，教育引导党员干部知敬畏、存戒惧、守底线，不断筑牢树立和践行正...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-07-20",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005689.html",
+      "score": 65
+    },
+    {
+      "id": "3005668",
+      "title": "闻“风”而动 迎战“巴威”，国家管网全力防台防汛保供",
+      "summary": "近日，受今年第9号台风“巴威”影响，我国华东、华中、华北、东北等地出现大范围强降雨过程，影响范围广、强度大，部分地区雨势极端，致灾风险较高。面对严峻复杂的防汛防台风形势，国家管网集...",
+      "source": "国家管网集团·集团新闻",
+      "category": "安全与应急",
+      "categoryKey": "safety",
+      "domains": [
+        "oilgas",
+        "safety"
+      ],
+      "publishedAt": "2026-07-17",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005668.html",
+      "score": 79
+    },
+    {
+      "id": "3005640",
+      "title": "国内首次成品油长输管道顺序输送甲醇现场试验成功完成",
+      "summary": "7月13日，国内首次成品油长输管道顺序输送甲醇现场试验在陕西咸阳顺利完成。这标志着我国成品油管道顺序输送甲醇技术实现从理论探索到工程验证的关键跨越，为跨区域绿色甲醇安全、高效输送提...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-07-13",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005640.html",
+      "score": 69
+    },
+    {
+      "id": "3005695",
+      "title": "全国首单保税LNG罐箱从国家管网海南LNG接收站走向世界",
+      "summary": "",
+      "source": "国家管网集团·企业动态",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas"
+      ],
+      "publishedAt": "2026-07-13",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005695.html",
+      "score": 65
+    },
+    {
+      "id": "3005579",
+      "title": "国家管网全力应对广西湖北甘肃等地险情灾害",
+      "summary": "近日，广西、湖北、甘肃等地因降雨大风天气接连发生水库溃坝、山体滑坡等灾情，造成重大人员伤亡和经济损失。 习近平总书记对防汛救灾工作作出重要指示强调，当前防汛形势严峻复杂，各地各有...",
+      "source": "国家管网集团·集团新闻",
+      "category": "安全与应急",
+      "categoryKey": "safety",
+      "domains": [
+        "oilgas",
+        "safety"
+      ],
+      "publishedAt": "2026-07-09",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005579.html",
+      "score": 75
+    },
+    {
+      "id": "3005506",
+      "title": "陕京管道雄安新区天然气供应专线工程正式投运  形成“双气源”保障新格局",
+      "summary": "6月27日，陕京管道雄安新区天然气供应专线工程正式投运，与已供气的蒙西管道形成“双气源”保障，为雄安新区清洁用能提供支撑。雄安新区天然气供应专线起自陕京二线任丘分输站下游20公里处...",
+      "source": "国家管网集团·集团新闻",
+      "category": "油气与管道",
+      "categoryKey": "oilgas",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-06-28",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3005506.html",
+      "score": 65
     }
   ]
 }
