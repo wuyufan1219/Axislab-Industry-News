@@ -6,97 +6,51 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-24T06:05:38.164Z",
+  "generatedAt": "2026-12-25T06:00:12.401Z",
   "stats": {
-    "total": 70,
+    "total": 64,
     "byCategory": {
-      "工程与项目": 3,
-      "GIS 与空间信息": 24,
-      "CAD 与设计": 10,
-      "油气与管道": 27,
+      "AI 与数字化": 2,
+      "GIS 与空间信息": 21,
+      "CAD 与设计": 8,
+      "油气与管道": 26,
       "合作与交流": 1,
-      "AI 与数字化": 1,
+      "工程与项目": 2,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "519077",
-      "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
-      "summary": "通用AI的工业化改造",
+      "id": "519396",
+      "title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
+      "summary": "范式智能团队发布并开源端侧机器人规划模型 Phai-E1",
       "source": "量子位",
-      "category": "工程与项目",
-      "categoryKey": "project",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
       "domains": [
-        "project",
         "ai"
       ],
-      "publishedAt": "2026-12-24",
-      "time": "12:05",
-      "url": "https://www.qbitai.com/2026/12/519077.html",
-      "score": 75
+      "publishedAt": "2026-12-25",
+      "time": "11:44",
+      "url": "https://www.qbitai.com/2026/12/519396.html",
+      "score": 67
     },
     {
-      "id": "33058162",
-      "title": "贵州省北斗卫星导航定位基准站网建设项目通过专家验收",
+      "id": "33058160",
+      "title": "椭圆时空与云遥宇航签署生态合作框架协议，在合规前提下探索数据跨境输出",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
       "domains": [
-        "project",
-        "gis"
+        "gis",
+        "cooperation"
       ],
-      "publishedAt": "2026-12-24",
-      "time": "11:29",
-      "url": "https://www.3snews.net/newsflashes/33058162",
-      "score": 69
-    },
-    {
-      "id": "33058050",
-      "title": "广西：推动地理信息与北斗等产业创新发展，支持有条件的地区发展低空经济等新兴产业",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis"
-      ],
-      "publishedAt": "2026-12-24",
-      "time": "12:28",
-      "url": "https://www.3snews.net/newsflashes/33058050",
-      "score": 63
-    },
-    {
-      "id": "33058066",
-      "title": "日本宣布将发射太空领域感知卫星",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis"
-      ],
-      "publishedAt": "2026-12-24",
-      "time": "11:39",
-      "url": "https://www.3snews.net/newsflashes/33058066",
-      "score": 63
-    },
-    {
-      "id": "33058146",
-      "title": "湖北建立卫星遥感影像统筹共享机制",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis"
-      ],
-      "publishedAt": "2026-12-24",
-      "time": "11:36",
-      "url": "https://www.3snews.net/newsflashes/33058146",
-      "score": 63
+      "publishedAt": "2026-12-25",
+      "time": "12:04",
+      "url": "https://www.3snews.net/newsflashes/33058160",
+      "score": 49
     },
     {
       "id": "https://www.gstarcad.com/news/562/",
@@ -115,37 +69,6 @@
       "time": "",
       "url": "https://www.gstarcad.com/news/562/",
       "score": 75
-    },
-    {
-      "id": "519067",
-      "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
-      "summary": "TensorAxiom 探索物理 AI 全新的 Scaling 方向，在 12 个领域的 30 项仿真任务中达到工业级精度",
-      "source": "量子位",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad",
-        "ai"
-      ],
-      "publishedAt": "2026-12-23",
-      "time": "18:32",
-      "url": "https://www.qbitai.com/2026/12/519067.html",
-      "score": 71
-    },
-    {
-      "id": "518985",
-      "title": "英伟达物理仿真引擎底层，塞进了一位中国「冠军」",
-      "summary": "",
-      "source": "量子位",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad"
-      ],
-      "publishedAt": "2026-12-23",
-      "time": "13:39",
-      "url": "https://www.qbitai.com/2026/12/518985.html",
-      "score": 63
     },
     {
       "id": "https://www.gstarcad.com/news/561/",
@@ -892,7 +815,7 @@
     {
       "id": "2_5233",
       "title": "浙江省国土空间规划研究院携手超图，共探生成式AI落地创新",
-      "summary": "",
+      "summary": "存量更新时代，国土空间规划正从粗放式管理向精细化治理转型。传统规划存在数据整合难、分析能力弱、编制效率低等痛点，如何依托数智化手段提升规划编制效能与决策科学性，成为行业重要的探索方向。自2023年起，浙江省国土空间规划研究院联合超图软件，持续开展生成式AI在国土空间规划领域的技术应用研究。双方依托“空间生成式AI+多模态模型+实景三维数据”融合的技术路线，基于SD大模型，融合上海城算信息科技规划推演相关模型，构建覆盖“片区-地块”多尺度、贯穿“基底速构-形态推演-风貌协同”全流程的三维空间形态智...",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
@@ -1107,22 +1030,6 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3005579.html",
       "score": 75
-    },
-    {
-      "id": "3005506",
-      "title": "陕京管道雄安新区天然气供应专线工程正式投运  形成“双气源”保障新格局",
-      "summary": "6月27日，陕京管道雄安新区天然气供应专线工程正式投运，与已供气的蒙西管道形成“双气源”保障，为雄安新区清洁用能提供支撑。雄安新区天然气供应专线起自陕京二线任丘分输站下游20公里处...",
-      "source": "国家管网集团·集团新闻",
-      "category": "油气与管道",
-      "categoryKey": "oilgas",
-      "domains": [
-        "oilgas",
-        "project"
-      ],
-      "publishedAt": "2026-06-28",
-      "time": "",
-      "url": "https://www.pipechina.com.cn/front/news/3005506.html",
-      "score": 65
     }
   ]
 }
