@@ -6,13 +6,13 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-25T06:00:12.401Z",
+  "generatedAt": "2026-12-26T05:53:57.063Z",
   "stats": {
-    "total": 64,
+    "total": 66,
     "byCategory": {
+      "GIS 与空间信息": 22,
       "AI 与数字化": 2,
-      "GIS 与空间信息": 21,
-      "CAD 与设计": 8,
+      "CAD 与设计": 9,
       "油气与管道": 26,
       "合作与交流": 1,
       "工程与项目": 2,
@@ -21,6 +21,22 @@
     }
   },
   "items": [
+    {
+      "id": "33058177",
+      "title": "SpaceX百万颗AI卫星获批后遭环保组织申诉阻击",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis",
+        "ai"
+      ],
+      "publishedAt": "2026-12-25",
+      "time": "17:38",
+      "url": "https://www.3snews.net/newsflashes/33058177",
+      "score": 67
+    },
     {
       "id": "519396",
       "title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
@@ -37,19 +53,48 @@
       "score": 67
     },
     {
-      "id": "33058160",
-      "title": "椭圆时空与云遥宇航签署生态合作框架协议，在合规前提下探索数据跨境输出",
+      "id": "33058129",
+      "title": "知名卫星互联网公司拟IPO",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
       "domains": [
-        "gis",
-        "cooperation"
+        "gis"
       ],
       "publishedAt": "2026-12-25",
-      "time": "12:04",
-      "url": "https://www.3snews.net/newsflashes/33058160",
+      "time": "18:56",
+      "url": "https://www.3snews.net/newsflashes/33058129",
+      "score": 63
+    },
+    {
+      "id": "https://www.gstarcad.com/news/564/",
+      "title": "喜报｜浩辰软件揽获“市值管理水晶球优秀公司”、“最具创新力董秘”及“董秘好助手”三大权威奖项",
+      "summary": "近日，浩辰软件（688657.SH）在资本市场权威评选中连获三项殊荣。凭借扎实的市值管理与价值创造成效，公司入选《证券市场周刊》主办的第二十届“水晶球”投资圆桌，荣膺“市值管理水晶球优秀公司”；同时，...",
+      "source": "浩辰CAD",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "cad"
+      ],
+      "publishedAt": "2026-12-25",
+      "time": "",
+      "url": "https://www.gstarcad.com/news/564/",
+      "score": 57
+    },
+    {
+      "id": "https://www.gstarcad.com/news/563/",
+      "title": "【绘图指南】机械设计出图必备！浩辰CAD机械 2027教你规范生成装配图BOM",
+      "summary": "在机械产品设计中，明细表（BOM表）是连接设计与生产的关键纽带，它记录了装配体中所有零部件的序号、名称、数量、材料、规格等信息，是采购、加工、装配环节的重要依据。浩辰CAD机械 2027提供了一整套高...",
+      "source": "浩辰CAD",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "cad"
+      ],
+      "publishedAt": "2026-12-25",
+      "time": "",
+      "url": "https://www.gstarcad.com/news/563/",
       "score": 49
     },
     {
@@ -192,7 +237,7 @@
       "publishedAt": "2026-11-26",
       "time": "",
       "url": "https://www.gstarcad.com/news/554/",
-      "score": 53
+      "score": 49
     },
     {
       "id": "3006490",
@@ -239,22 +284,6 @@
       "publishedAt": "2026-11-23",
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5312.html",
-      "score": 49
-    },
-    {
-      "id": "https://www.gstarcad.com/news/552/",
-      "title": "浩辰软件BIM合作伙伴会议举行，共促产品创新与BIM应用",
-      "summary": "2026年11月18日，浩辰软件BIM合作伙伴会议(Gstarsoft BIM Partner Summit)在匈牙利布达佩斯圆满落幕。本次会议聚焦BIM产品发展与全球生态合作，通过前沿产品规划发...",
-      "source": "浩辰CAD",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad",
-        "cooperation"
-      ],
-      "publishedAt": "2026-11-21",
-      "time": "",
-      "url": "https://www.gstarcad.com/news/552/",
       "score": 49
     },
     {
