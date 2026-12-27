@@ -6,15 +6,15 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-26T05:53:57.063Z",
+  "generatedAt": "2026-12-27T05:46:15.914Z",
   "stats": {
     "total": 66,
     "byCategory": {
-      "GIS 与空间信息": 22,
-      "AI 与数字化": 2,
+      "GIS 与空间信息": 23,
       "CAD 与设计": 9,
       "油气与管道": 26,
       "合作与交流": 1,
+      "AI 与数字化": 1,
       "工程与项目": 2,
       "安全与应急": 3,
       "行业动态": 1
@@ -22,35 +22,34 @@
   },
   "items": [
     {
-      "id": "33058177",
-      "title": "SpaceX百万颗AI卫星获批后遭环保组织申诉阻击",
+      "id": "33058065",
+      "title": "时空道宇星座一期72星满编，中国版“铱星”组网收官",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
       "domains": [
-        "gis",
-        "ai"
+        "gis"
       ],
-      "publishedAt": "2026-12-25",
-      "time": "17:38",
-      "url": "https://www.3snews.net/newsflashes/33058177",
-      "score": 67
+      "publishedAt": "2026-12-27",
+      "time": "12:17",
+      "url": "https://www.3snews.net/newsflashes/33058065",
+      "score": 49
     },
     {
-      "id": "519396",
-      "title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
-      "summary": "范式智能团队发布并开源端侧机器人规划模型 Phai-E1",
-      "source": "量子位",
-      "category": "AI 与数字化",
-      "categoryKey": "ai",
+      "id": "33058145",
+      "title": "我国成功发射遥感五十六号04-09星",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
       "domains": [
-        "ai"
+        "gis"
       ],
-      "publishedAt": "2026-12-25",
-      "time": "11:44",
-      "url": "https://www.qbitai.com/2026/12/519396.html",
-      "score": 67
+      "publishedAt": "2026-12-26",
+      "time": "20:28",
+      "url": "https://www.3snews.net/newsflashes/33058145",
+      "score": 63
     },
     {
       "id": "33058129",
@@ -221,7 +220,7 @@
       "publishedAt": "2026-11-27",
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5316.html",
-      "score": 47
+      "score": 43
     },
     {
       "id": "https://www.gstarcad.com/news/554/",
