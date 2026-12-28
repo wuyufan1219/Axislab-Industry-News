@@ -6,39 +6,40 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-27T05:46:15.914Z",
+  "generatedAt": "2026-12-28T06:35:04.094Z",
   "stats": {
     "total": 66,
     "byCategory": {
-      "GIS 与空间信息": 23,
+      "工程与项目": 3,
+      "GIS 与空间信息": 21,
+      "AI 与数字化": 2,
       "CAD 与设计": 9,
       "油气与管道": 26,
       "合作与交流": 1,
-      "AI 与数字化": 1,
-      "工程与项目": 2,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "33058065",
-      "title": "时空道宇星座一期72星满编，中国版“铱星”组网收官",
+      "id": "33058079",
+      "title": "雄安互联网卫星智造中心（超级工厂）卫星生产线正式贯通 可年产卫星300颗",
       "summary": "",
       "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "category": "工程与项目",
+      "categoryKey": "project",
       "domains": [
+        "project",
         "gis"
       ],
-      "publishedAt": "2026-12-27",
-      "time": "12:17",
-      "url": "https://www.3snews.net/newsflashes/33058065",
-      "score": 49
+      "publishedAt": "2026-12-28",
+      "time": "12:40",
+      "url": "https://www.3snews.net/newsflashes/33058079",
+      "score": 75
     },
     {
-      "id": "33058145",
-      "title": "我国成功发射遥感五十六号04-09星",
+      "id": "33058252",
+      "title": "商业卫星企业魔方卫星完成新一轮融资",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -46,24 +47,24 @@
       "domains": [
         "gis"
       ],
-      "publishedAt": "2026-12-26",
-      "time": "20:28",
-      "url": "https://www.3snews.net/newsflashes/33058145",
+      "publishedAt": "2026-12-28",
+      "time": "14:21",
+      "url": "https://www.3snews.net/newsflashes/33058252",
       "score": 63
     },
     {
-      "id": "33058129",
-      "title": "知名卫星互联网公司拟IPO",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "id": "519693",
+      "title": "下一代Agent想要打开世界的大门？得需要这把钥匙！",
+      "summary": "AI的数据供给，也要拼工业化",
+      "source": "量子位",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
       "domains": [
-        "gis"
+        "ai"
       ],
-      "publishedAt": "2026-12-25",
-      "time": "18:56",
-      "url": "https://www.3snews.net/newsflashes/33058129",
+      "publishedAt": "2026-12-26",
+      "time": "14:40",
+      "url": "https://www.qbitai.com/2026/12/519693.html",
       "score": 63
     },
     {
