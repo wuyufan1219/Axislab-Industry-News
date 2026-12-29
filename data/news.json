@@ -6,40 +6,40 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-28T06:35:04.094Z",
+  "generatedAt": "2026-12-29T07:08:02.861Z",
   "stats": {
     "total": 66,
     "byCategory": {
-      "工程与项目": 3,
-      "GIS 与空间信息": 21,
-      "AI 与数字化": 2,
+      "GIS 与空间信息": 23,
       "CAD 与设计": 9,
       "油气与管道": 26,
       "合作与交流": 1,
+      "AI 与数字化": 1,
+      "工程与项目": 2,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "33058079",
-      "title": "雄安互联网卫星智造中心（超级工厂）卫星生产线正式贯通 可年产卫星300颗",
+      "id": "33058205",
+      "title": "星桓航天正式成立",
       "summary": "",
       "source": "泰伯网",
-      "category": "工程与项目",
-      "categoryKey": "project",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
       "domains": [
-        "project",
-        "gis"
+        "gis",
+        "cooperation"
       ],
-      "publishedAt": "2026-12-28",
-      "time": "12:40",
-      "url": "https://www.3snews.net/newsflashes/33058079",
-      "score": 75
+      "publishedAt": "2026-12-29",
+      "time": "14:41",
+      "url": "https://www.3snews.net/newsflashes/33058205",
+      "score": 63
     },
     {
-      "id": "33058252",
-      "title": "商业卫星企业魔方卫星完成新一轮融资",
+      "id": "33058237",
+      "title": "安徽：集中攻关商业化运载火箭、低轨通信与遥感微纳卫星、卫星通信手持及车载终端等",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -47,24 +47,24 @@
       "domains": [
         "gis"
       ],
-      "publishedAt": "2026-12-28",
-      "time": "14:21",
-      "url": "https://www.3snews.net/newsflashes/33058252",
+      "publishedAt": "2026-12-29",
+      "time": "15:01",
+      "url": "https://www.3snews.net/newsflashes/33058237",
       "score": 63
     },
     {
-      "id": "519693",
-      "title": "下一代Agent想要打开世界的大门？得需要这把钥匙！",
-      "summary": "AI的数据供给，也要拼工业化",
-      "source": "量子位",
-      "category": "AI 与数字化",
-      "categoryKey": "ai",
+      "id": "33058253",
+      "title": "原追觅航天联创姜路野重新创业",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
       "domains": [
-        "ai"
+        "gis"
       ],
-      "publishedAt": "2026-12-26",
-      "time": "14:40",
-      "url": "https://www.qbitai.com/2026/12/519693.html",
+      "publishedAt": "2026-12-29",
+      "time": "11:42",
+      "url": "https://www.3snews.net/newsflashes/33058253",
       "score": 63
     },
     {
