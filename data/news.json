@@ -6,40 +6,24 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-29T07:08:02.861Z",
+  "generatedAt": "2026-12-30T06:28:13.859Z",
   "stats": {
-    "total": 66,
+    "total": 69,
     "byCategory": {
-      "GIS 与空间信息": 23,
-      "CAD 与设计": 9,
+      "GIS 与空间信息": 21,
+      "AI 与数字化": 2,
+      "工程与项目": 3,
+      "CAD 与设计": 12,
       "油气与管道": 26,
       "合作与交流": 1,
-      "AI 与数字化": 1,
-      "工程与项目": 2,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "33058205",
-      "title": "星桓航天正式成立",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis",
-        "cooperation"
-      ],
-      "publishedAt": "2026-12-29",
-      "time": "14:41",
-      "url": "https://www.3snews.net/newsflashes/33058205",
-      "score": 63
-    },
-    {
-      "id": "33058237",
-      "title": "安徽：集中攻关商业化运载火箭、低轨通信与遥感微纳卫星、卫星通信手持及车载终端等",
+      "id": "33058123",
+      "title": "辉煌科技拟扩充经营范围，切入卫星遥感与导航终端制造赛道",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -47,25 +31,56 @@
       "domains": [
         "gis"
       ],
-      "publishedAt": "2026-12-29",
-      "time": "15:01",
-      "url": "https://www.3snews.net/newsflashes/33058237",
+      "publishedAt": "2026-12-30",
+      "time": "12:27",
+      "url": "https://www.3snews.net/newsflashes/33058123",
       "score": 63
     },
     {
-      "id": "33058253",
-      "title": "原追觅航天联创姜路野重新创业",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "id": "jJ44jytQByUMHKpVbPk9",
+      "title": "昔日废弃数据，明日AI资产：2027年，企业如何重新规划数据与人才？",
+      "summary": "AI改变工作方式，企业仍需重视年轻技术人才培养",
+      "source": "InfoQ",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
       "domains": [
-        "gis"
+        "ai"
       ],
-      "publishedAt": "2026-12-29",
-      "time": "11:42",
-      "url": "https://www.3snews.net/newsflashes/33058253",
-      "score": 63
+      "publishedAt": "2026-12-30",
+      "time": "19:00",
+      "url": "https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9",
+      "score": 45
+    },
+    {
+      "id": "3006744",
+      "title": "​遵义—吉安天然气管道工程开工建设",
+      "summary": "12月26日，国家“十五五”油气管道重点项目遵义—吉安天然气管道工程在湖南省怀化市中方县开工建设。该项目将连通中卫—贵阳天然气管道、西气东输二线、西气东输三线等多条主干管道，构建天...",
+      "source": "国家管网集团·集团新闻",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "oilgas",
+        "project"
+      ],
+      "publishedAt": "2026-12-28",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006744.html",
+      "score": 83
+    },
+    {
+      "id": "519952",
+      "title": "全球首个通用物理基础模型！仿真提速1000倍，打通设计、仿真、制造全闭环",
+      "summary": "工业仿真迎来Scaling新维度",
+      "source": "量子位",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "cad"
+      ],
+      "publishedAt": "2026-12-28",
+      "time": "17:03",
+      "url": "https://www.qbitai.com/2026/12/519952.html",
+      "score": 67
     },
     {
       "id": "https://www.gstarcad.com/news/564/",
@@ -113,7 +128,7 @@
       "publishedAt": "2026-12-23",
       "time": "",
       "url": "https://www.gstarcad.com/news/562/",
-      "score": 75
+      "score": 71
     },
     {
       "id": "https://www.gstarcad.com/news/561/",
@@ -174,6 +189,23 @@
       "publishedAt": "2026-12-07",
       "time": "",
       "url": "https://www.supermap.com/zh-cn/a/news/2_5322.html",
+      "score": 61
+    },
+    {
+      "id": "16-16485",
+      "title": "亮相乌镇！中望荣获2026长三角企业智能体大赛 “卓越产业生态共建奖”",
+      "summary": "中望以自主CAx与“AI+CAD”推动工业智能体嵌入设计、仿真、制造真实流程，共建产业生态。",
+      "source": "中望软件",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "cad",
+        "ai",
+        "cooperation"
+      ],
+      "publishedAt": "2026-12-04",
+      "time": "",
+      "url": "https://www.zwsoft.cn/news/16-16485.html",
       "score": 61
     },
     {
@@ -315,6 +347,24 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3006392.html",
       "score": 55
+    },
+    {
+      "id": "16-16484",
+      "title": "中望软件携手四家用户单位斩获“鼎新杯”奖项，国产CAD助力关键行业数字化转型落地",
+      "summary": "依托自主CAD内核，中望正推动电力、民航、石化等关键行业的信创改造，从单点替代走向体系化落地。",
+      "source": "中望软件",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "project",
+        "cad",
+        "ai",
+        "cooperation"
+      ],
+      "publishedAt": "2026-11-13",
+      "time": "",
+      "url": "https://www.zwsoft.cn/news/16-16484.html",
+      "score": 53
     },
     {
       "id": "2_5302",
@@ -844,7 +894,7 @@
     {
       "id": "2_5233",
       "title": "浙江省国土空间规划研究院携手超图，共探生成式AI落地创新",
-      "summary": "存量更新时代，国土空间规划正从粗放式管理向精细化治理转型。传统规划存在数据整合难、分析能力弱、编制效率低等痛点，如何依托数智化手段提升规划编制效能与决策科学性，成为行业重要的探索方向。自2023年起，浙江省国土空间规划研究院联合超图软件，持续开展生成式AI在国土空间规划领域的技术应用研究。双方依托“空间生成式AI+多模态模型+实景三维数据”融合的技术路线，基于SD大模型，融合上海城算信息科技规划推演相关模型，构建覆盖“片区-地块”多尺度、贯穿“基底速构-形态推演-风貌协同”全流程的三维空间形态智...",
+      "summary": "",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",

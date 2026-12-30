@@ -4,12 +4,13 @@
     "url": "https://aihot.news/codex-reset",
     "markdown": "https://aihot.news/codex-reset.md"
   },
-  "collectedAt": "2026-12-29T07:08:29.821Z",
+  "collectedAt": "2026-12-30T06:28:45.047Z",
   "title": "Codex 额度重置（预告、启动与到账核实）",
-  "checkedAt": "12-29 15:02",
+  "checkedAt": "12-30 13:42",
   "notice": "",
   "stats": {},
   "calendarDates": [
+    "2026-12-30",
     "2026-12-29",
     "2026-12-28",
     "2026-12-27",
@@ -84,6 +85,47 @@
   ],
   "pending": [],
   "records": [
+    {
+      "kind": "额度重置",
+      "title": "额度重置已核实部分账户到账",
+      "details": [
+        {
+          "label": "",
+          "value": "id=reset-2137714741552595054-1-1 · roundId=reset-2137714741552595054-1-1 · 本轮首次发生 2026-12-30 · 自动重置",
+          "link": ""
+        },
+        {
+          "label": "",
+          "value": "本轮首日记录",
+          "link": "https://aihot.news/codex-reset/history/2026-12-30"
+        },
+        {
+          "label": "进展帖时间 12-30 09",
+          "value": "37。",
+          "link": ""
+        },
+        {
+          "label": "",
+          "value": "已过预告时间。",
+          "link": ""
+        },
+        {
+          "label": "",
+          "value": "AIHOT 自有账户实测到账 2026-12-30，实测到账时间 09:43–10:00（北京时间），核实于 12-30 10:18。",
+          "link": ""
+        },
+        {
+          "label": "",
+          "value": "原帖预告 北京时间预计 12月30日 10:00 前",
+          "link": ""
+        },
+        {
+          "label": "Tibo 原帖（12-30 09",
+          "value": "37）：好，我们开始了，将在太平洋时间下午 6 点前完成下发。这是最近一段时间里的最后一次，好好利用，祝大家节日快乐。",
+          "link": "https://x.com/thsottiaux/status/2138086935554113935"
+        }
+      ]
+    },
     {
       "kind": "额度重置",
       "title": "额度重置已核实部分账户到账",
