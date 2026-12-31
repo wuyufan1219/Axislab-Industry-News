@@ -6,14 +6,15 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-30T06:28:13.859Z",
+  "generatedAt": "2026-12-31T06:23:03.568Z",
   "stats": {
-    "total": 69,
+    "total": 73,
     "byCategory": {
-      "GIS 与空间信息": 21,
-      "AI 与数字化": 2,
-      "工程与项目": 3,
+      "GIS 与空间信息": 23,
       "CAD 与设计": 12,
+      "AI 与数字化": 3,
+      "政策与标准": 1,
+      "工程与项目": 3,
       "油气与管道": 26,
       "合作与交流": 1,
       "安全与应急": 3,
@@ -22,8 +23,8 @@
   },
   "items": [
     {
-      "id": "33058123",
-      "title": "辉煌科技拟扩充经营范围，切入卫星遥感与导航终端制造赛道",
+      "id": "33058089",
+      "title": "2026全球民营商业航天发射排名：四家中国企业跻身前十",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -31,10 +32,71 @@
       "domains": [
         "gis"
       ],
-      "publishedAt": "2026-12-30",
-      "time": "12:27",
-      "url": "https://www.3snews.net/newsflashes/33058123",
+      "publishedAt": "2026-12-31",
+      "time": "12:21",
+      "url": "https://www.3snews.net/newsflashes/33058089",
       "score": 63
+    },
+    {
+      "id": "33254854",
+      "title": "789.5万，吉奥时空中标新建实景三维河北建设（数据库及管理系统）系统-系统开发、数据库购置1包",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis"
+      ],
+      "publishedAt": "2026-12-31",
+      "time": "12:37",
+      "url": "https://www.3snews.net/newsflashes/33254854",
+      "score": 63
+    },
+    {
+      "id": "33254870",
+      "title": "四维图新取得高精地图更新相关专利，高精地图更新可提升导航变道建议准确性",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis",
+        "tech"
+      ],
+      "publishedAt": "2026-12-31",
+      "time": "12:33",
+      "url": "https://www.3snews.net/newsflashes/33254870",
+      "score": 63
+    },
+    {
+      "id": "520106",
+      "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%",
+      "summary": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
+      "source": "量子位",
+      "category": "CAD 与设计",
+      "categoryKey": "cad",
+      "domains": [
+        "cad"
+      ],
+      "publishedAt": "2026-12-30",
+      "time": "16:09",
+      "url": "https://www.qbitai.com/2026/12/520106.html",
+      "score": 67
+    },
+    {
+      "id": "520116",
+      "title": "元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂",
+      "summary": "12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式",
+      "source": "量子位",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
+      "domains": [
+        "ai"
+      ],
+      "publishedAt": "2026-12-30",
+      "time": "18:13",
+      "url": "https://www.qbitai.com/2026/12/520116.html",
+      "score": 67
     },
     {
       "id": "jJ44jytQByUMHKpVbPk9",
@@ -52,6 +114,24 @@
       "score": 45
     },
     {
+      "id": "3006748",
+      "title": "国家管网集团两家单位入选国家“卓越级智能工厂”",
+      "summary": "近日，国家工业和信息化部、国家发展改革委、国家财政部、国务院国资委、国家市场监管总局、国家数据局六部委公布2026年度卓越级智能工厂项目名单，国家管网集团申报的“全域AI与孪生驱动...",
+      "source": "国家管网集团·集团新闻",
+      "category": "政策与标准",
+      "categoryKey": "policy",
+      "domains": [
+        "oilgas",
+        "project",
+        "policy",
+        "ai"
+      ],
+      "publishedAt": "2026-12-29",
+      "time": "",
+      "url": "https://www.pipechina.com.cn/front/news/3006748.html",
+      "score": 63
+    },
+    {
       "id": "3006744",
       "title": "​遵义—吉安天然气管道工程开工建设",
       "summary": "12月26日，国家“十五五”油气管道重点项目遵义—吉安天然气管道工程在湖南省怀化市中方县开工建设。该项目将连通中卫—贵阳天然气管道、西气东输二线、西气东输三线等多条主干管道，构建天...",
@@ -66,21 +146,6 @@
       "time": "",
       "url": "https://www.pipechina.com.cn/front/news/3006744.html",
       "score": 83
-    },
-    {
-      "id": "519952",
-      "title": "全球首个通用物理基础模型！仿真提速1000倍，打通设计、仿真、制造全闭环",
-      "summary": "工业仿真迎来Scaling新维度",
-      "source": "量子位",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad"
-      ],
-      "publishedAt": "2026-12-28",
-      "time": "17:03",
-      "url": "https://www.qbitai.com/2026/12/519952.html",
-      "score": 67
     },
     {
       "id": "https://www.gstarcad.com/news/564/",
