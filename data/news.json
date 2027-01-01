@@ -6,25 +6,57 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2026-12-31T06:23:03.568Z",
+  "generatedAt": "2027-01-01T06:56:28.523Z",
   "stats": {
-    "total": 73,
+    "total": 71,
     "byCategory": {
       "GIS 与空间信息": 23,
-      "CAD 与设计": 12,
-      "AI 与数字化": 3,
+      "工程与项目": 4,
       "政策与标准": 1,
-      "工程与项目": 3,
+      "CAD 与设计": 11,
       "油气与管道": 26,
       "合作与交流": 1,
+      "AI 与数字化": 1,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "33058089",
-      "title": "2026全球民营商业航天发射排名：四家中国企业跻身前十",
+      "id": "520348",
+      "title": "清华三兄弟：Skydive还需要更本质的创新",
+      "summary": "时空稀疏视觉大模型XeeAGI，面世了",
+      "source": "量子位",
+      "category": "GIS 与空间信息",
+      "categoryKey": "gis",
+      "domains": [
+        "gis",
+        "ai"
+      ],
+      "publishedAt": "2026-12-31",
+      "time": "15:40",
+      "url": "https://www.qbitai.com/2026/12/520348.html",
+      "score": 67
+    },
+    {
+      "id": "33254855",
+      "title": "2710万，耕宇牧星中标空间探测卫星项目（开运五号星、开运六号星）",
+      "summary": "",
+      "source": "泰伯网",
+      "category": "工程与项目",
+      "categoryKey": "project",
+      "domains": [
+        "project",
+        "gis"
+      ],
+      "publishedAt": "2026-12-31",
+      "time": "18:50",
+      "url": "https://www.3snews.net/newsflashes/33254855",
+      "score": 65
+    },
+    {
+      "id": "33254678",
+      "title": "蓝箭航天IPO更新招股书，中金公司保荐",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -33,28 +65,13 @@
         "gis"
       ],
       "publishedAt": "2026-12-31",
-      "time": "12:21",
-      "url": "https://www.3snews.net/newsflashes/33058089",
+      "time": "17:20",
+      "url": "https://www.3snews.net/newsflashes/33254678",
       "score": 63
     },
     {
-      "id": "33254854",
-      "title": "789.5万，吉奥时空中标新建实景三维河北建设（数据库及管理系统）系统-系统开发、数据库购置1包",
-      "summary": "",
-      "source": "泰伯网",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
-      "domains": [
-        "gis"
-      ],
-      "publishedAt": "2026-12-31",
-      "time": "12:37",
-      "url": "https://www.3snews.net/newsflashes/33254854",
-      "score": 63
-    },
-    {
-      "id": "33254870",
-      "title": "四维图新取得高精地图更新相关专利，高精地图更新可提升导航变道建议准确性",
+      "id": "33254871",
+      "title": "商业航天电推进系统研发商「星网动力」完成超千万元天使+轮融资",
       "summary": "",
       "source": "泰伯网",
       "category": "GIS 与空间信息",
@@ -64,54 +81,9 @@
         "tech"
       ],
       "publishedAt": "2026-12-31",
-      "time": "12:33",
-      "url": "https://www.3snews.net/newsflashes/33254870",
+      "time": "18:47",
+      "url": "https://www.3snews.net/newsflashes/33254871",
       "score": 63
-    },
-    {
-      "id": "520106",
-      "title": "高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%",
-      "summary": "近日，阿里巴巴旗下高德正式发布具身仿真平台ABot-Sim 0",
-      "source": "量子位",
-      "category": "CAD 与设计",
-      "categoryKey": "cad",
-      "domains": [
-        "cad"
-      ],
-      "publishedAt": "2026-12-30",
-      "time": "16:09",
-      "url": "https://www.qbitai.com/2026/12/520106.html",
-      "score": 67
-    },
-    {
-      "id": "520116",
-      "title": "元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂",
-      "summary": "12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式",
-      "source": "量子位",
-      "category": "AI 与数字化",
-      "categoryKey": "ai",
-      "domains": [
-        "ai"
-      ],
-      "publishedAt": "2026-12-30",
-      "time": "18:13",
-      "url": "https://www.qbitai.com/2026/12/520116.html",
-      "score": 67
-    },
-    {
-      "id": "jJ44jytQByUMHKpVbPk9",
-      "title": "昔日废弃数据，明日AI资产：2027年，企业如何重新规划数据与人才？",
-      "summary": "AI改变工作方式，企业仍需重视年轻技术人才培养",
-      "source": "InfoQ",
-      "category": "AI 与数字化",
-      "categoryKey": "ai",
-      "domains": [
-        "ai"
-      ],
-      "publishedAt": "2026-12-30",
-      "time": "19:00",
-      "url": "https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9",
-      "score": 45
     },
     {
       "id": "3006748",
@@ -160,7 +132,7 @@
       "publishedAt": "2026-12-25",
       "time": "",
       "url": "https://www.gstarcad.com/news/564/",
-      "score": 57
+      "score": 53
     },
     {
       "id": "https://www.gstarcad.com/news/563/",
@@ -175,7 +147,7 @@
       "publishedAt": "2026-12-25",
       "time": "",
       "url": "https://www.gstarcad.com/news/563/",
-      "score": 49
+      "score": 45
     },
     {
       "id": "https://www.gstarcad.com/news/562/",
@@ -959,7 +931,7 @@
     {
       "id": "2_5233",
       "title": "浙江省国土空间规划研究院携手超图，共探生成式AI落地创新",
-      "summary": "",
+      "summary": "存量更新时代，国土空间规划正从粗放式管理向精细化治理转型。传统规划存在数据整合难、分析能力弱、编制效率低等痛点，如何依托数智化手段提升规划编制效能与决策科学性，成为行业重要的探索方向。自2023年起，浙江省国土空间规划研究院联合超图软件，持续开展生成式AI在国土空间规划领域的技术应用研究。双方依托“空间生成式AI+多模态模型+实景三维数据”融合的技术路线，基于SD大模型，融合上海城算信息科技规划推演相关模型，构建覆盖“片区-地块”多尺度、贯穿“基底速构-形态推演-风貌协同”全流程的三维空间形态智...",
       "source": "超图软件",
       "category": "GIS 与空间信息",
       "categoryKey": "gis",
