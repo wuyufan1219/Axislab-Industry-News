@@ -6,37 +6,37 @@
     "repoUrl": "https://github.com/wuyufan1219/Axislab-Industry-News",
     "siteUrl": "https://wuyufan1219.github.io/Axislab-Industry-News/"
   },
-  "generatedAt": "2027-01-01T06:56:28.523Z",
+  "generatedAt": "2027-01-02T06:16:37.340Z",
   "stats": {
     "total": 71,
     "byCategory": {
-      "GIS 与空间信息": 23,
+      "AI 与数字化": 2,
       "工程与项目": 4,
+      "GIS 与空间信息": 22,
       "政策与标准": 1,
       "CAD 与设计": 11,
       "油气与管道": 26,
       "合作与交流": 1,
-      "AI 与数字化": 1,
       "安全与应急": 3,
       "行业动态": 1
     }
   },
   "items": [
     {
-      "id": "520348",
-      "title": "清华三兄弟：Skydive还需要更本质的创新",
-      "summary": "时空稀疏视觉大模型XeeAGI，面世了",
+      "id": "520632",
+      "title": "爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力",
+      "summary": "全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型",
       "source": "量子位",
-      "category": "GIS 与空间信息",
-      "categoryKey": "gis",
+      "category": "AI 与数字化",
+      "categoryKey": "ai",
       "domains": [
-        "gis",
+        "cad",
         "ai"
       ],
-      "publishedAt": "2026-12-31",
-      "time": "15:40",
-      "url": "https://www.qbitai.com/2026/12/520348.html",
-      "score": 67
+      "publishedAt": "2027-01-01",
+      "time": "22:33",
+      "url": "https://www.qbitai.com/2027/01/520632.html",
+      "score": 75
     },
     {
       "id": "33254855",

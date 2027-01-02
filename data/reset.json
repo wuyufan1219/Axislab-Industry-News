@@ -4,9 +4,9 @@
     "url": "https://aihot.news/codex-reset",
     "markdown": "https://aihot.news/codex-reset.md"
   },
-  "collectedAt": "2027-01-01T06:56:53.233Z",
+  "collectedAt": "2027-01-02T06:17:05.682Z",
   "title": "Codex 额度重置（预告、启动与到账核实）",
-  "checkedAt": "01-01 14:32",
+  "checkedAt": "01-02 13:42",
   "notice": "",
   "stats": {},
   "calendarDates": [
@@ -258,52 +258,6 @@
           "label": "",
           "value": "Tibo 原帖（2026-12-27 09:21）：Plus 用户的重置稍有延迟，现在已完成。",
           "link": "https://x.com/thsottiaux/status/2136995950824673692"
-        }
-      ]
-    },
-    {
-      "kind": "额度重置",
-      "title": "上次进展为额度重置大部分已下发，尚无全部完成的确认",
-      "details": [
-        {
-          "label": "",
-          "value": "id=reset-2136547424890200433-1-1 · roundId=reset-2136547424890200433-1-1 · 本轮首次发生 2026-12-26 · 自动重置",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "本轮首日记录",
-          "link": "https://aihot.news/codex-reset/history/2026-12-26"
-        },
-        {
-          "label": "",
-          "value": "首次提到已启动的帖子 2026-12-26 06:49。",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "已过预告时间。",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "人工核实到账 2026-12-26。",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "原帖预告 北京时间预计 12月26日 05:00 前",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "根据本轮多条额度恢复反馈判断为自动重置，原帖未明示方式",
-          "link": ""
-        },
-        {
-          "label": "",
-          "value": "Tibo 原帖（2026-12-26 06:49）：大部分已完成下发。",
-          "link": "https://x.com/thsottiaux/status/2136595292728484104"
         }
       ]
     }
